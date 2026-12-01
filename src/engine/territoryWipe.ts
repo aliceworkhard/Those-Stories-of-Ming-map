@@ -864,10 +864,13 @@ export const CAMPAIGN_REQUIRED_SNAPSHOTS: Record<string, string[]> = {
   'cmp-1387-buyur-lake': ['ter-1368', 'ter-1388'],
   'cmp-1399-jingnan': ['ter-1399'],
   'cmp-1405-zhenghe-voyages': ['ter-1415', 'ter-1435'],
+  'cmp-1410-yongle-mobei': ['ter-1415'],
   'cmp-1449-tumu-beijing': ['ter-1435', 'ter-1449'],
   'cmp-1519-ning-rebellion': ['ter-1479'],
   'cmp-1561-qijiguang-wokou': ['ter-1582'],
+  'cmp-1592-ningxia-bobai': ['ter-1582'],
   'cmp-1592-imjin-korea': ['ter-1582'],
+  'cmp-1600-bozhou-hailongtun': ['ter-1582'],
   'cmp-1619-sarhu': ['ter-1582', 'ter-1621'],
   'cmp-1626-ningyuan-guangning': ['ter-1621'],
   'cmp-1640-songjin': ['ter-1642'],
@@ -1590,6 +1593,122 @@ export function buildCampaignTerritoryFrame(
       caption: null,
       hasWipeInPhase: false,
     };
+  }
+
+  // 15. 1409-1424 Yongle Five Northern Expeditions into Mobei
+  if (campaignId === 'cmp-1410-yongle-mobei') {
+    return {
+      baseGeoJSON: TERRITORY_SNAPSHOT_BY_ID['ter-1415'].geojson,
+      wipeOverlayGeoJSON: EMPTY_FC,
+      caption: null,
+      hasWipeInPhase: false,
+    };
+  }
+
+  // 16. 1592 Wanli Ningxia Mutiny Suppression (Local Ningxia Hexi 47 Forts!)
+  if (campaignId === 'cmp-1592-ningxia-bobai') {
+    const base1582 = TERRITORY_SNAPSHOT_BY_ID['ter-1582'].geojson;
+    const ningxiaZone = getCachedBoxSlice(
+      'ningxia-bobai-zone',
+      'ter-1582',
+      'ming-wanli-revival',
+      [105.0, 37.3, 107.0, 39.2]
+    );
+    const baseWithMutiny = getCarvedContestedBase(
+      'ningxia-bobai-base',
+      base1582,
+      ningxiaZone,
+      {
+        polityId: 'ningxia-bobai-rebel',
+        polityName: '哱拜兵变占据宁夏河西四十七堡',
+        shortLabel: '宁夏叛军割据',
+        ruler: '哱拜 · 刘东阳',
+        controlType: 'direct',
+        color: '#9A3412',
+        labelCoord: [106.27, 38.47],
+      }
+    );
+
+    if (phaseIndex < 3) {
+      return {
+        baseGeoJSON: baseWithMutiny,
+        wipeOverlayGeoJSON: EMPTY_FC,
+        caption: null,
+        hasWipeInPhase: false,
+      };
+    }
+
+    return buildSweepResponse(
+      baseWithMutiny,
+      ningxiaZone,
+      eased,
+      [106.27, 38.47],
+      2.2,
+      2.0,
+      eased * 1.4,
+      {
+        polityId: 'ming-wanli-revival',
+        polityName: '叶梦熊李如松引黄灌城收复宁夏全镇',
+        shortLabel: '大明收复宁夏',
+        controlType: 'direct',
+        color: '#B83B2A',
+        frontColor: '#F59E0B',
+      },
+      '局部收复涂抹：十七里长堤引黄河破城诛哱拜，仅宁夏兵变防区复归大明！'
+    );
+  }
+
+  // 17. 1599-1600 Wanli Bozhou Hailongtun Campaign (Local Bozhou Gaituguiliu!)
+  if (campaignId === 'cmp-1600-bozhou-hailongtun') {
+    const base1582 = TERRITORY_SNAPSHOT_BY_ID['ter-1582'].geojson;
+    const bozhouZone = getCachedBoxSlice(
+      'bozhou-yang-zone',
+      'ter-1582',
+      'ming-wanli-revival',
+      [106.1, 27.1, 108.0, 28.7]
+    );
+    const baseWithBozhou = getCarvedContestedBase(
+      'bozhou-yang-base',
+      base1582,
+      bozhouZone,
+      {
+        polityId: 'bozhou-yang-rebel',
+        polityName: '播州宣慰司杨应龙叛乱割据区',
+        shortLabel: '播州杨氏叛区',
+        ruler: '杨应龙',
+        controlType: 'direct',
+        color: '#7C2D12',
+        labelCoord: [106.82, 27.81],
+      }
+    );
+
+    if (phaseIndex < 3) {
+      return {
+        baseGeoJSON: baseWithBozhou,
+        wipeOverlayGeoJSON: EMPTY_FC,
+        caption: null,
+        hasWipeInPhase: false,
+      };
+    }
+
+    return buildSweepResponse(
+      baseWithBozhou,
+      bozhouZone,
+      eased,
+      [106.82, 27.81],
+      2.2,
+      1.9,
+      eased * 1.4,
+      {
+        polityId: 'ming-wanli-revival',
+        polityName: '李化龙八路破海龙囤 · 改土归流设遵义平越二府',
+        shortLabel: '平播改土归流',
+        controlType: 'direct',
+        color: '#B83B2A',
+        frontColor: '#F59E0B',
+      },
+      '局部疆域涂抹：攻克海龙囤废七百年土司，播州改土归流设遵义、平越二府！'
+    );
   }
 
   return {

@@ -211,7 +211,7 @@
       "reignTitle": "万历二十年"
     },
     "location": {
-      "placeId": "place-yulin",
+      "placeId": "place-ningxia",
       "ancientName": "宁夏镇城（银川）",
       "modernName": "宁夏银川",
       "coordinates": [106.27, 38.47]
@@ -234,7 +234,8 @@
       "chapterIds": ["v5-zhu-yijun-ch14"],
       "mingyuePerspective": "书中展示了万历中期明军依然恐怖的跨战区投送能力：刚在宁夏贺兰山下砍完叛军，转身就跨过整个华北去朝鲜平壤硬刚日本战国精锐——张居正留下的强军余威在此刻尽显无遗。",
       "historicalNote": "宁夏之役、朝鲜之役与播州之役并称“万历三大征”，三战全胜捍卫了明朝宗藩与西南版图。"
-    }
+    },
+    "campaignId": "cmp-1592-ningxia-bobai"
   },
   {
     "id": "evt-1593-imjin-pyongyang-noryang",
@@ -313,7 +314,8 @@
       "chapterIds": ["v5-zhu-yijun-ch20"],
       "mingyuePerspective": "当年明月盛赞文官总督李化龙卓越的后勤与统御艺术（父丧夺情含泪指挥二十四万各省骄兵悍将零哗变），仅用一百一十四天便终结了唐末以来割据播州七百二十五年的杨氏土司王国。",
       "historicalNote": "遵义海龙屯土司遗址已于2015年列入联合国教科文组织世界文化遗产名录。"
-    }
+    },
+    "campaignId": "cmp-1600-bozhou-hailongtun"
   },
   {
     "id": "evt-1604-donglin-academy",

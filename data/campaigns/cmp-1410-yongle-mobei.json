@@ -1,0 +1,356 @@
+{
+  "id": "cmp-1410-yongle-mobei",
+  "title": "永乐五征漠北：斡难河破鞑靼与忽兰忽失温决战",
+  "subtitle": "天子五出塞外 · 神机营火器骑炮协同 · 榆木川英雄绝唱（1409—1424）",
+  "yearRange": [1409, 1424],
+  "chapterIds": [
+    "v2-zhu-di-ch06",
+    "v2-zhu-di-ch07",
+    "v2-zhu-di-ch09",
+    "v2-zhu-di-ch10"
+  ],
+  "summary": "永乐七年淇国公丘福率十万精骑孤军深入胪朐河中伏全军覆没后，明成祖朱棣决心亲自解决北方草原威胁。自永乐八年（1410）至永乐二十二年（1424），这位马背天子五次统率数十万大军远征漠北：一征直捣蒙古龙兴之地斡难河击溃本雅失里、静虏镇伏破阿鲁台；二征携皇太孙朱瞻基在忽兰忽失温以神机营连环火铳配合精骑重创瓦剌马哈木；三至五征威慑兀良哈朵颜三卫、深入答兰纳木儿河，直至六十五岁病崩于班师归途榆木川——打碎了草原帝国再度一统南下的能力，铸就“天子守国门”的尚武巅峰。",
+  "strategicOutcome": "先后击破东蒙古鞑靼与西蒙古瓦剌主力，维持漠北双雄对立均势二十余年，但也造成巨大的远途车运粮饷财政消耗。",
+  "factions": [
+    {
+      "id": "ming-yongle-imperial",
+      "name": "大明永乐御驾亲征大军（三大营）",
+      "leader": "朱棣 · 朱瞻基 · 张辅 · 柳升 · 陈懋",
+      "color": "#B83B2A",
+      "badgeText": "明"
+    },
+    {
+      "id": "steppe-tartar-oirat",
+      "name": "漠北鞑靼汗廷与瓦剌铁骑",
+      "leader": "本雅失里 · 阿鲁台 · 马哈木",
+      "color": "#4A5568",
+      "badgeText": "蒙"
+    }
+  ],
+  "phases": [
+    {
+      "phaseNo": 1,
+      "title": "第一幕：丘福轻敌冒进胪朐河覆没 · 天子决意御驾亲征",
+      "dateLabel": "永乐七年（1409）七月—八月",
+      "year": 1409,
+      "narrative": "鞑靼可汗本雅失里与太师阿鲁台斩杀明使郭骥。朱棣命靖难第一功臣淇国公丘福挂帅统十万精骑北讨，临行千叮万嘱“未见主力切不可轻进”。谁知丘福出塞至胪朐河（克鲁伦河）初战小胜，便不顾王聪、火真劝阻，轻信蒙古俘虏“敌军惶恐北逃”的假情报，仅率千余先头部队渡河猛追，结果陷入本雅失里与阿鲁台重兵埋伏圈，丘福、王聪、火真等五位勋臣与数万精骑血染草原！败报传至北京，朱棣拍案而起：既无大将能御草原，朕亲自披挂出塞！",
+      "whyKeyPoint": "为啥靖难猛将丘福在漠北会一败涂地？草原游牧骑兵最擅“佯败诱敌、拉长补给线后反包抄”，脱离步炮车营掩护的孤军轻骑一旦耗尽马力，极易被优势骑兵围歼。",
+      "camera": {
+        "center": [113.8, 45.2],
+        "zoom": 5.0,
+        "pitch": 36,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-yongle-imperial",
+        "leftLabel": "孤军渡河冒进之丘福轻骑",
+        "leftPower": 32,
+        "rightFactionId": "steppe-tartar-oirat",
+        "rightLabel": "诱敌设伏之本雅失里阿鲁台主力",
+        "rightPower": 68
+      },
+      "routes": [
+        {
+          "id": "r-ym1-qiufu-advance",
+          "order": 1,
+          "factionId": "ming-yongle-imperial",
+          "type": "assault",
+          "label": "丘福统精骑自北京出宣府、开平孤军疾驰两千里渡胪朐河追敌",
+          "commander": "丘福 · 王聪 · 火真",
+          "coordinates": [
+            [116.40, 39.91],
+            [115.10, 40.61],
+            [115.95, 42.25],
+            [113.90, 47.65]
+          ]
+        },
+        {
+          "id": "r-ym1-tartar-ambush",
+          "order": 2,
+          "factionId": "steppe-tartar-oirat",
+          "type": "ambush",
+          "label": "本雅失里与阿鲁台于胪朐河北岸佯败诱敌，合围全歼丘福孤军",
+          "commander": "本雅失里 · 阿鲁台",
+          "coordinates": [
+            [114.85, 48.20],
+            [113.90, 47.65]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-ym1-kerulen",
+          "kind": "cutoff",
+          "label": "胪朐河诱敌伏击圈",
+          "subLabel": "丘福等五将轻进全军覆没",
+          "coordinates": [113.90, 47.65],
+          "color": "#4A5568"
+        }
+      ]
+    },
+    {
+      "phaseNo": 2,
+      "title": "第二幕：一征漠北 · 斡难河破本雅失里与静虏镇伏击阿鲁台",
+      "dateLabel": "永乐八年（1410）二月—六月",
+      "year": 1410,
+      "narrative": "永乐八年二月，五十岁的朱棣动用武刚车三万辆运粮二十万石，亲统五十万大军出塞！行至胪朐河将其改名“饮马河”。探知本雅失里西奔、阿鲁台东走，朱棣果断亲选精骑携二十日干粮昼夜兼程倍道疾追，于五月十三日直抵成吉思汗建国圣地——斡难河（鄂嫩河）！朱棣身先士卒挥刀冲阵，一举打崩鞑靼汗廷，本雅失里弃辎重牛羊仅率七骑西逃！班师途中阿鲁台诈降偷袭，朱棣在飞鱼岭（静虏镇）预置神机火器与精骑迎头痛击，杀得阿鲁台坠马逃生！",
+      "whyKeyPoint": "为啥朱棣能追上飘忽不定的草原王庭？他用三万武刚车筑起阶梯式前进粮站，到了最后五百里突然抛开辎重换轻骑闪电突袭，把游牧骑兵打了个措手不及。",
+      "camera": {
+        "center": [113.5, 46.2],
+        "zoom": 5.0,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-yongle-imperial",
+        "leftLabel": "朱棣御驾五十万大军与轻骑先锋",
+        "leftPower": 76,
+        "rightFactionId": "steppe-tartar-oirat",
+        "rightLabel": "分裂溃逃之本雅失里与阿鲁台",
+        "rightPower": 24
+      },
+      "routes": [
+        {
+          "id": "r-ym2-supply-train",
+          "order": 1,
+          "factionId": "ming-yongle-imperial",
+          "type": "supply",
+          "label": "三万武刚车运粮筑城推进至饮马河（胪朐河）建立前线基地",
+          "commander": "张辅 · 金忠",
+          "coordinates": [
+            [116.40, 39.91],
+            [114.35, 41.25],
+            [113.60, 44.80],
+            [113.45, 47.45]
+          ]
+        },
+        {
+          "id": "r-ym2-onon-strike",
+          "order": 2,
+          "factionId": "ming-yongle-imperial",
+          "type": "assault",
+          "label": "朱棣亲率轻骑携二十日干粮疾驰斡难河，冲垮本雅失里汗廷！",
+          "commander": "朱棣 · 柳升",
+          "coordinates": [
+            [113.45, 47.45],
+            [111.95, 48.15],
+            [110.85, 48.62]
+          ]
+        },
+        {
+          "id": "r-ym2-jinglu-ambush",
+          "order": 3,
+          "factionId": "ming-yongle-imperial",
+          "type": "ambush",
+          "label": "回师途中于大兴安岭西麓飞鱼岭（静虏镇）设伏重创阿鲁台主力",
+          "commander": "朱棣 · 张辅",
+          "coordinates": [
+            [113.45, 47.45],
+            [116.85, 46.15],
+            [117.45, 44.85]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-ym2-onon",
+          "kind": "clash",
+          "label": "斡难河大捷",
+          "subLabel": "本雅失里仅以七骑西逃",
+          "coordinates": [110.85, 48.62],
+          "color": "#B83B2A"
+        },
+        {
+          "id": "m-ym2-jinglu",
+          "kind": "clash",
+          "label": "静虏镇破阿鲁台",
+          "subLabel": "回马枪痛歼东蒙古追兵",
+          "coordinates": [117.45, 44.85],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 3,
+      "title": "第三幕：二征漠北 · 忽兰忽失温神机营火器骑炮血战破瓦剌",
+      "dateLabel": "永乐十二年（1414）三月—六月",
+      "year": 1414,
+      "narrative": "鞑靼衰落后，西蒙古瓦剌首领马哈木袭杀本雅失里立答里巴为汗，率铁骑南逼饮马河扣留明使。永乐十二年三月，五十五岁的朱棣特意带上十六岁的皇太孙朱瞻基同行，统五十万大军二征漠北！六月初七于忽兰忽失温（今乌兰巴托东南）遭遇瓦剌三万重装铁骑分三路据高坡死战！都指挥满都力战阵亡，危急关头安远侯柳升率新编“神机营”列阵山脚，万铳齐发轰碎瓦剌冲锋队形，朱棣与宁阳侯陈懋挥铁骑反复仰攻冲杀至黄昏，斩杀瓦剌王子十余人及部众数千，马哈木乘夜溃逃过土剌河！",
+      "whyKeyPoint": "为啥忽兰忽失温是世界火器战争史里程碑？此役明军正式将“五军营（步骑）、三千营（轻骑侦察）、神机营（火铳火炮）”合成三大营投入草原决战，用连环齐射破解了重骑兵仰坡冲击优势。",
+      "camera": {
+        "center": [109.5, 45.8],
+        "zoom": 5.3,
+        "pitch": 40,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-yongle-imperial",
+        "leftLabel": "三大营火铳与朱棣亲军铁骑",
+        "leftPower": 64,
+        "rightFactionId": "steppe-tartar-oirat",
+        "rightLabel": "据高坡死战之马哈木瓦剌精骑",
+        "rightPower": 36
+      },
+      "routes": [
+        {
+          "id": "r-ym3-march-hulan",
+          "order": 1,
+          "factionId": "ming-yongle-imperial",
+          "type": "assault",
+          "label": "朱棣携皇太孙朱瞻基统三大营经开平北进直逼忽兰忽失温",
+          "commander": "朱棣 · 朱瞻基 · 柳升",
+          "coordinates": [
+            [116.40, 39.91],
+            [115.95, 42.25],
+            [111.60, 45.30],
+            [107.18, 47.68]
+          ]
+        },
+        {
+          "id": "r-ym3-oirat-retreat",
+          "order": 2,
+          "factionId": "steppe-tartar-oirat",
+          "type": "retreat",
+          "label": "瓦剌铁骑遭神机营火器与重骑夹击重创，马哈木乘夜北渡土剌河败逃",
+          "commander": "马哈木 · 太平 · 把秃孛罗",
+          "coordinates": [
+            [107.18, 47.68],
+            [106.85, 47.92],
+            [104.60, 48.85]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-ym3-hulanhushiwun",
+          "kind": "clash",
+          "label": "忽兰忽失温决战",
+          "subLabel": "神机营火铳齐射重创瓦剌铁骑",
+          "coordinates": [107.18, 47.68],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 4,
+      "title": "第四幕：三征四征漠北 · 屈裂儿河突袭朵颜三卫剪除两翼",
+      "dateLabel": "永乐二十年至二十一年（1422—1423）",
+      "year": 1422,
+      "narrative": "瓦剌受挫后，休养生息十年的阿鲁台再度做大，围攻兴和要塞杀都指挥王唤，并暗中胁迫当年随朱棣靖难的兀良哈朵颜三卫为其耳目。永乐二十年与二十一年，已逾花甲且身染沉疴的朱棣不顾户部尚书夏原吉泣谏（甚至将夏原吉下狱），连续发动第三次、第四次北征！阿鲁台闻明军天威远遁漠北荒原，朱棣果断掉转兵锋东向屈裂儿河（今内蒙古突泉淘儿河），一战击溃背盟附逆的兀良哈数万部众，收缴牛羊十余万头，彻底斩断阿鲁台窥视辽西宣府的羽翼！",
+      "whyKeyPoint": "为啥夏原吉拼死坐牢也要劝阻后三次北征？一次五十万大军出塞需征发三十万民夫驴车，阿鲁台改用“敌进我退、避而不战”消耗战法，明军打得赢每一仗却难以承受天文数字的后勤赤字。",
+      "camera": {
+        "center": [117.5, 43.8],
+        "zoom": 5.4,
+        "pitch": 36,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-yongle-imperial",
+        "leftLabel": "三征四征之永乐大军",
+        "leftPower": 72,
+        "rightFactionId": "steppe-tartar-oirat",
+        "rightLabel": "远遁避战之阿鲁台与兀良哈部",
+        "rightPower": 28
+      },
+      "routes": [
+        {
+          "id": "r-ym4-north-sweep",
+          "order": 1,
+          "factionId": "ming-yongle-imperial",
+          "type": "assault",
+          "label": "朱棣三征出宣府解兴和之围，直抵阔滦海（呼伦湖）迫阿鲁台弃辎重北遁",
+          "commander": "朱棣 · 张辅",
+          "coordinates": [
+            [116.40, 39.91],
+            [113.88, 41.28],
+            [116.10, 44.80],
+            [117.40, 48.90]
+          ]
+        },
+        {
+          "id": "r-ym4-urangkha-strike",
+          "order": 2,
+          "factionId": "ming-yongle-imperial",
+          "type": "ambush",
+          "label": "旋师东向屈裂儿河突袭附逆之兀良哈三卫，尽斩阿鲁台耳目羽翼",
+          "commander": "朱棣 · 陈懋",
+          "coordinates": [
+            [117.40, 48.90],
+            [121.45, 45.55]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-ym4-qulieer",
+          "kind": "clash",
+          "label": "屈裂儿河破兀良哈",
+          "subLabel": "剪除阿鲁台大兴安岭侧翼",
+          "coordinates": [121.45, 45.55],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 5,
+      "title": "第五幕：五征漠北与榆木川绝唱 · 苍茫归途英雄落幕",
+      "dateLabel": "永乐二十二年（1424）四月—七月十八日",
+      "year": 1424,
+      "narrative": "永乐二十二年正月阿鲁台再犯大同开平。六十五岁的朱棣最后一次披甲登鞍第五次出塞！大军深入极北答兰纳木儿河（哈拉哈河），四野荒芜不见敌踪（阿鲁台已被瓦剌脱欢击溃西逃），朱棣立马苍茫草原感叹：“朕自出塞已久，将士劳苦，其班师！”七月南归途中行至苍凉的榆木川（今内蒙古多伦西北），一生征战的永乐大帝油尽灯枯崩于行营御帐！大学士杨荣、金幼孜与英国公张辅临危不乱，秘不发丧、熔锡铸椑，每日照常进膳奏事，护送大军跨越居庸关平安返京交接皇位！",
+      "whyKeyPoint": "为啥朱棣宁可死在马背上也要五出塞外？这位一生刚强好胜的帝王深知子孙未必再有统兵绝漠之能，试图在有生之年把北疆隐患彻底扫平；榆木川的秋风也为明初开拓时代画上了悲壮句号。",
+      "camera": {
+        "center": [116.6, 43.2],
+        "zoom": 5.6,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-yongle-imperial",
+        "leftLabel": "秘不发丧整肃南归之张辅杨荣大军",
+        "leftPower": 70,
+        "rightFactionId": "steppe-tartar-oirat",
+        "rightLabel": "分裂衰微之漠北诸部",
+        "rightPower": 30
+      },
+      "routes": [
+        {
+          "id": "r-ym5-fifth-expedition",
+          "order": 1,
+          "factionId": "ming-yongle-imperial",
+          "type": "assault",
+          "label": "六十五岁朱棣第五次北征深入答兰纳木儿河，震慑漠北后下诏班师",
+          "commander": "朱棣 · 陈懋 · 张辅",
+          "coordinates": [
+            [116.40, 39.91],
+            [115.95, 42.25],
+            [118.60, 47.65]
+          ]
+        },
+        {
+          "id": "r-ym5-yumuchuan-return",
+          "order": 2,
+          "factionId": "ming-yongle-imperial",
+          "type": "retreat",
+          "label": "行至榆木川永乐帝驾崩，杨荣、张辅秘不发丧护梓宫入居庸关安返北京",
+          "commander": "张辅 · 杨荣 · 金幼孜",
+          "coordinates": [
+            [118.60, 47.65],
+            [116.22, 42.32],
+            [116.07, 40.29],
+            [116.40, 39.91]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-ym5-yumuchuan",
+          "kind": "camp",
+          "label": "榆木川大行行营",
+          "subLabel": "永乐大帝五出漠北崩于归途",
+          "coordinates": [116.22, 42.32],
+          "color": "#C68B2C"
+        }
+      ]
+    }
+  ]
+}

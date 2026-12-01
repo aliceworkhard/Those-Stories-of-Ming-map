@@ -1,0 +1,302 @@
+{
+  "id": "cmp-1600-bozhou-hailongtun",
+  "title": "万历三大征之播州平叛：八路合围与海龙囤飞虎关天险决战",
+  "subtitle": "李化龙统二十四万大军 · 刘綎奇破娄山关 · 暴雨翻越三百米绝壁改土归流（1599—1600）",
+  "yearRange": [1599, 1600],
+  "chapterIds": [
+    "v5-zhu-yijun-ch20"
+  ],
+  "summary": "盘踞川黔交界播州（今贵州遵义）长达七百二十五年的杨氏世袭土司第二十九代宣慰使杨应龙，趁明廷全力抗倭援朝之机，拥十余万精悍苗兵公然反叛，于万历二十七年六月攻陷重庆门户綦江，惨杀参将房嘉宠与满城军民，震动西南！朝鲜露梁海凯旋刚毕，万历帝即命兵部侍郎李化龙总督川湖贵军务，将援朝名将刘綎、陈璘、吴广悉数调往西南，会集全国精兵二十四万分八路步步压缩：先由“刘大刀”刘綎连破三硐攻克第一天险娄山关，继而八路铁桶合围大娄山绝顶堡垒——海龙囤，万历二十八年六月初六刘綎、吴广乘浓雾暴雨攀越后山万丈绝壁破囤，杨应龙自焚，明廷废土司设遵义、平越二府（改土归流），万历三大征全胜收官！",
+  "strategicOutcome": "终结唐末乾符三年以来割据播州七百余年的杨氏世袭政权，实施改土归流设遵义府与平越府，彻底贯通西南云贵腹地。",
+  "factions": [
+    {
+      "id": "ming-eight-columns",
+      "name": "大明川湖贵八路二十四万征播大军",
+      "leader": "李化龙 · 刘綎 · 陈璘 · 吴广 · 马孔英",
+      "color": "#B83B2A",
+      "badgeText": "明"
+    },
+    {
+      "id": "bozhou-yang-tusi",
+      "name": "播州宣慰司杨应龙九股苗兵",
+      "leader": "杨应龙 · 杨朝栋 · 何汉良 · 孙时泰",
+      "color": "#7C2D12",
+      "badgeText": "播"
+    }
+  ],
+  "phases": [
+    {
+      "phaseNo": 1,
+      "title": "第一幕：趁援朝空虚破飞练袭綦江 · 西南震动朝廷决意平播",
+      "dateLabel": "万历二十七年（1599）二月—六月",
+      "year": 1599,
+      "narrative": "播州宣慰使杨应龙自恃山高林密、坐拥剽悍“九股生苗”十余万，多次诈降戏弄朝廷，先于飞练堡伏杀明军将士，继而在万历二十七年六月命其子杨朝栋统苗兵八万猛扑四川重庆南大门——綦江！城中守兵不满三千，参将房嘉宠、游击张良贤巷战力竭殉国，杨应龙纵兵屠掠綦江并进逼重庆、偏桥，劫断湖广通往云南贵州的国家级驿道！捷报刚从朝鲜传回北京，万历帝勃然大怒，将主抚失职官员革职，起用智勇兼备的兵部侍郎李化龙奔赴重庆总督川、湖、贵三省军务，誓师彻底铲除播州割据！",
+      "whyKeyPoint": "为啥杨应龙敢跟大明朝廷叫板？播州四面皆是崇山峻岭与瘴疠深谷，杨氏自唐末统治当地七百余年被山民视为“土皇帝”，以为明军刚在朝鲜打光了粮饷绝不敢深入险山。",
+      "camera": {
+        "center": [106.85, 28.45],
+        "zoom": 6.8,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-eight-columns",
+        "leftLabel": "兵力空虚之川黔地方守军",
+        "leftPower": 26,
+        "rightFactionId": "bozhou-yang-tusi",
+        "rightLabel": "倾巢出击连破綦江之杨应龙十万苗兵",
+        "rightPower": 74
+      },
+      "routes": [
+        {
+          "id": "r-bz1-qijiang-raid",
+          "order": 1,
+          "factionId": "bozhou-yang-tusi",
+          "type": "assault",
+          "label": "杨应龙发八万精悍苗兵北出娄山关猛扑綦江，破城屠掠直逼重庆门户！",
+          "commander": "杨应龙 · 杨朝栋",
+          "coordinates": [
+            [106.92, 27.70],
+            [106.82, 28.15],
+            [106.65, 29.03]
+          ]
+        },
+        {
+          "id": "r-bz1-dongxi-raid",
+          "order": 2,
+          "factionId": "bozhou-yang-tusi",
+          "type": "assault",
+          "label": "播州军东袭偏桥、黄平，截断湖广入黔滇驿道咽喉",
+          "commander": "孙时泰 · 何汉良",
+          "coordinates": [
+            [106.92, 27.70],
+            [107.88, 26.98],
+            [108.35, 27.05]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-bz1-qijiang",
+          "kind": "siege",
+          "label": "綦江失陷告警",
+          "subLabel": "房嘉宠殉国 · 重庆全城戒严",
+          "coordinates": [106.65, 29.03],
+          "color": "#7C2D12"
+        }
+      ]
+    },
+    {
+      "phaseNo": 2,
+      "title": "第二幕：李化龙重庆夺情誓师 · 二十四万大军八路铁壁分进",
+      "dateLabel": "万历二十八年（1600）二月十二日",
+      "year": 1600,
+      "narrative": "李化龙深知西南山地绝不可单路孤军深入（否则必中苗兵峡谷伏击），遂耗半年精密筹措数百万石军粮，将刚从朝鲜战场凯旋的宿将刘綎、陈璘、吴广、麻贵旧部，与秦良玉（石砫白杆兵女将，随夫马千乘出征邓坎）及川、陕、浙、粤、桂、狼土各军共二十四万人编成严整八路：四川四路（綦江刘綎、南川马孔英、合江吴广、永宁曹希彬）、贵州三路（乌江李应祥、沙溪陈良玭、兴隆童元镇）、湖广一路（偏桥陈璘）！二月十二日八路大军同日鸣炮进发，每路三万人互为犄角，令杨应龙首尾不能相顾！",
+      "whyKeyPoint": "为啥同样是分兵，萨尔浒四路惨败而播州八路却能稳赢？因为李化龙拥有三倍绝对兵力优势（24万对10万），且严令各路稳扎稳打步步压缩包围圈，石砫女将秦良玉的白杆兵更在南川路大破夜袭苗军！",
+      "camera": {
+        "center": [107.05, 27.95],
+        "zoom": 6.6,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-eight-columns",
+        "leftLabel": "李化龙统御八路二十四万精锐（含援朝老兵与白杆兵）",
+        "leftPower": 72,
+        "rightFactionId": "bozhou-yang-tusi",
+        "rightLabel": "分兵把守群山关隘之播州军",
+        "rightPower": 28
+      },
+      "routes": [
+        {
+          "id": "r-bz2-liuting-north",
+          "order": 1,
+          "factionId": "ming-eight-columns",
+          "type": "assault",
+          "label": "北路先锋“刘大刀”刘綎自重庆綦江正面强攻楠木山与娄山关咽喉",
+          "commander": "刘綎",
+          "coordinates": [
+            [106.55, 29.56],
+            [106.65, 29.03],
+            [106.82, 28.25]
+          ]
+        },
+        {
+          "id": "r-bz2-makongying-qinliangyu",
+          "order": 2,
+          "factionId": "ming-eight-columns",
+          "type": "assault",
+          "label": "南川路马孔英携马千乘、秦良玉石砫白杆兵破金筑邓坎，最先逼近桑木关！",
+          "commander": "马孔英 · 秦良玉",
+          "coordinates": [
+            [107.10, 29.15],
+            [107.18, 28.25],
+            [107.02, 27.82]
+          ]
+        },
+        {
+          "id": "r-bz2-wuguang-west",
+          "order": 3,
+          "factionId": "ming-eight-columns",
+          "type": "assault",
+          "label": "西路吴广自合江破崖门关，截断杨应龙西逃川滇退路",
+          "commander": "吴广",
+          "coordinates": [
+            [105.83, 28.81],
+            [106.25, 28.18],
+            [106.68, 27.82]
+          ]
+        },
+        {
+          "id": "r-bz2-chenlin-east",
+          "order": 4,
+          "factionId": "ming-eight-columns",
+          "type": "assault",
+          "label": "东路露梁海名将陈璘与李应祥渡乌江连克湄潭、白泥，自东南合围播州！",
+          "commander": "陈璘 · 李应祥",
+          "coordinates": [
+            [108.35, 27.05],
+            [107.65, 27.45],
+            [107.05, 27.68]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-bz2-chongqing-hq",
+          "kind": "camp",
+          "label": "重庆总督大营",
+          "subLabel": "李化龙父丧夺情坐镇调度八路",
+          "coordinates": [106.55, 29.56],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 3,
+      "title": "第三幕：刘綎奇破天险娄山关 · 杨应龙退守海龙囤绝顶孤巢",
+      "dateLabel": "万历二十八年（1600）三月—四月",
+      "year": 1600,
+      "narrative": "杨应龙以太子杨朝栋统数万悍苗死守大娄山脉第一咽喉——“一夫当关万夫莫开”的娄山关（万峰插天、中通一线）！北路主将刘綎先破楠木山、羊简台、三峒绝险挫敌锐气，三月廿九日正面佯攻吸引守军，同时遣精锐攀藤越岭绕出九盘山侧后夹击，一举攻克娄山关天险，杨朝栋仅以身免！与此同时，马孔英与秦良玉连破桑木关最先杀抵海龙囤下，陈璘、吴广各路相继突破乌江与崖门关——四月中旬八路大军胜利会师，将杨应龙最后三万死党死死困在海拔一千三百五十米的海龙囤孤峰之上！",
+      "whyKeyPoint": "为啥娄山关一破杨应龙就彻底丧失回旋余地？娄山关是播州盆地北面唯一天然屏障，关破之后遵义坝子无险可守，杨应龙只能放弃全境机动退入海龙囤绝顶死守待毙。",
+      "camera": {
+        "center": [106.85, 27.96],
+        "zoom": 8.0,
+        "pitch": 42,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-eight-columns",
+        "leftLabel": "会师囤下筑长壕围困之八路明军",
+        "leftPower": 82,
+        "rightFactionId": "bozhou-yang-tusi",
+        "rightLabel": "退保海龙囤绝壁孤峰之杨应龙死党",
+        "rightPower": 18
+      },
+      "routes": [
+        {
+          "id": "r-bz3-loushanguan",
+          "order": 1,
+          "factionId": "ming-eight-columns",
+          "type": "ambush",
+          "label": "刘綎分兵攀越九盘山奇袭侧后，一举攻破天险娄山关直插白石口！",
+          "commander": "刘綎",
+          "coordinates": [
+            [106.82, 28.25],
+            [106.82, 28.14],
+            [106.84, 27.85]
+          ]
+        },
+        {
+          "id": "r-bz3-yang-retreat",
+          "order": 2,
+          "factionId": "bozhou-yang-tusi",
+          "type": "retreat",
+          "label": "杨应龙弃播州宣慰司治所，携家眷死党退入龙岩山绝顶海龙囤负隅顽抗",
+          "commander": "杨应龙",
+          "coordinates": [
+            [106.92, 27.70],
+            [106.822, 27.812]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-bz3-loushanguan",
+          "kind": "pass",
+          "label": "攻克娄山关天险",
+          "subLabel": "万峰插天第一门户洞开",
+          "coordinates": [106.82, 28.14],
+          "color": "#B83B2A"
+        },
+        {
+          "id": "m-bz3-hailongtun-siege",
+          "kind": "siege",
+          "label": "八路合围海龙囤",
+          "subLabel": "掘深壕断绝山上水源外援",
+          "coordinates": [106.822, 27.812],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 4,
+      "title": "第四幕：破飞龙飞虎三十六步天梯 · 翻越后山绝崖改土归流",
+      "dateLabel": "万历二十八年（1600）五月—六月初六",
+      "year": 1600,
+      "narrative": "海龙囤三面绝壁高达三百米，前山唯有铁柱关、飞龙关与近乎垂直的“三十六步天梯”飞虎关一条石道，滚木礌石之下飞鸟难渡，连绵梅雨更令明军仰攻举步维艰。父丧秘不发丧的李化龙严令八路按单双日轮番猛攻！五月廿八日刘綎、陈璘以重炮火器轰塌铁柱关、飞龙关、飞虎关前山三道雄关直抵土城月城下！六月初五夜大雨如注、浓雾锁山，陈璘、吴广与刘綎挑选死士用铁钩绳索从杨应龙认为“猿猱莫攀”的后山万丈悬崖悄悄攀登突入大城！六月初六黎明内外夹击破囤，杨应龙绝望纵火自缢，生擒杨朝栋！明廷废播州宣慰司分设四川遵义府与贵州平越府——持续八年的“万历三大征”以大明全胜圆满收官！",
+      "whyKeyPoint": "为啥号称“千年不破”的海龙囤仅守了五十余日便告覆灭？李化龙“八路轮番车轮仰攻”令守军昼夜不得合眼，正门重炮吸引全部注意力，最终被陈璘、吴广死士从后山盲区绝壁攀岩一剑封喉！",
+      "camera": {
+        "center": [106.822, 27.812],
+        "zoom": 9.2,
+        "pitch": 44,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-eight-columns",
+        "leftLabel": "正面破飞虎关且后山攀崖奇袭之明军",
+        "leftPower": 92,
+        "rightFactionId": "bozhou-yang-tusi",
+        "rightLabel": "绝境自焚覆亡之杨应龙残部",
+        "rightPower": 8
+      },
+      "routes": [
+        {
+          "id": "r-bz4-front-gates",
+          "order": 1,
+          "factionId": "ming-eight-columns",
+          "type": "assault",
+          "label": "刘綎部冒雨正面强攻，以火炮轰克铁柱关、飞龙关与三十六步天梯飞虎关！",
+          "commander": "刘綎",
+          "coordinates": [
+            [106.845, 27.818],
+            [106.832, 27.814],
+            [106.825, 27.812]
+          ]
+        },
+        {
+          "id": "r-bz4-rear-cliff",
+          "order": 2,
+          "factionId": "ming-eight-columns",
+          "type": "ambush",
+          "label": "陈璘、吴广精选死士乘浓雾夜雨以铁钩绳索攀越后山万丈绝壁突入内城！",
+          "commander": "陈璘 · 吴广",
+          "coordinates": [
+            [106.805, 27.808],
+            [106.816, 27.811],
+            [106.822, 27.812]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-bz4-hailongtun-fall",
+          "kind": "clash",
+          "label": "攻克海龙囤 · 改土归流",
+          "subLabel": "杨应龙自焚 · 设遵义平越二府",
+          "coordinates": [106.822, 27.812],
+          "color": "#B83B2A"
+        }
+      ]
+    }
+  ]
+}

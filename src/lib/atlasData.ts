@@ -21,10 +21,13 @@ import cmpNorthJson from '@data/campaigns/cmp-1367-northern-expedition.json';
 import cmpBuyurJson from '@data/campaigns/cmp-1387-buyur-lake.json';
 import cmpJingnanJson from '@data/campaigns/cmp-1399-jingnan.json';
 import cmpZhengheJson from '@data/campaigns/cmp-1405-zhenghe-voyages.json';
+import cmpYongleMobeiJson from '@data/campaigns/cmp-1410-yongle-mobei.json';
 import cmpTumuJson from '@data/campaigns/cmp-1449-tumu-beijing.json';
 import cmpNingJson from '@data/campaigns/cmp-1519-ning-rebellion.json';
 import cmpQiJson from '@data/campaigns/cmp-1561-qijiguang-wokou.json';
+import cmpNingxiaBobaiJson from '@data/campaigns/cmp-1592-ningxia-bobai.json';
 import cmpImjinJson from '@data/campaigns/cmp-1592-imjin-korea.json';
+import cmpBozhouJson from '@data/campaigns/cmp-1600-bozhou-hailongtun.json';
 import cmpSarhuJson from '@data/campaigns/cmp-1619-sarhu.json';
 import cmpNingyuanJson from '@data/campaigns/cmp-1626-ningyuan-guangning.json';
 import cmpSongjinJson from '@data/campaigns/cmp-1640-songjin.json';
@@ -127,10 +130,13 @@ export const ALL_CAMPAIGNS: Campaign[] = [
   cmpBuyurJson as unknown as Campaign,
   cmpJingnanJson as unknown as Campaign,
   cmpZhengheJson as unknown as Campaign,
+  cmpYongleMobeiJson as unknown as Campaign,
   cmpTumuJson as unknown as Campaign,
   cmpNingJson as unknown as Campaign,
   cmpQiJson as unknown as Campaign,
+  cmpNingxiaBobaiJson as unknown as Campaign,
   cmpImjinJson as unknown as Campaign,
+  cmpBozhouJson as unknown as Campaign,
   cmpSarhuJson as unknown as Campaign,
   cmpNingyuanJson as unknown as Campaign,
   cmpSongjinJson as unknown as Campaign,

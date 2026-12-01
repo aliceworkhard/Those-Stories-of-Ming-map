@@ -1,0 +1,282 @@
+{
+  "id": "cmp-1592-ningxia-bobai",
+  "title": "万历三大征之宁夏平叛：哱拜兵变与引黄灌城攻坚战",
+  "subtitle": "河西四十七堡哗变 · 沙湃口截击河套三万铁骑 · 十七里长堤引黄河破银川（1592）",
+  "yearRange": [1592, 1592],
+  "chapterIds": [
+    "v5-zhu-yijun-ch14"
+  ],
+  "summary": "万历二十年（1592）二月，因宁夏巡抚党馨长期克扣军士冬衣月饷并酷刑鞭挞催饷代表，蒙古降将出身的致仕副总兵哱拜与其子哱承恩、乱兵刘东阳发动兵变，杀巡抚与副总兵，数日内胁迫攻占中卫、平虏、玉泉营等河西四十七堡，更以花马池与灵州相许，引诱河套蒙古首领著力兔、庄秃赖数万骑兵入寇助战，西北九边危若累卵！万历皇帝果断调辽东名将李如松提督军务，与新任总督叶梦熊密切配合：麻贵、李如松先于横城与沙湃口痛击河套三万蒙古援骑斩断外援，随后叶梦熊环城筑长堤十七里决引黄河大水淹灌宁夏镇城，九月大水泡塌北城，李如松亲率死士登城剿灭哱拜满门——打响“万历三大征”第一场酣畅大胜！",
+  "strategicOutcome": "半年内彻底平定西北重镇兵变并击退河套蒙古干涉，李如松主力未卸征衣即东驰四千里跨鸭绿江抗倭援朝。",
+  "factions": [
+    {
+      "id": "ming-northwest-army",
+      "name": "大明三边总督与辽东援宁大军",
+      "leader": "叶梦熊 · 李如松 · 魏学曾 · 麻贵",
+      "color": "#B83B2A",
+      "badgeText": "明"
+    },
+    {
+      "id": "ningxia-mutineers",
+      "name": "宁夏哱拜叛军与河套蒙古援骑",
+      "leader": "哱拜 · 哱承恩 · 刘东阳 · 著力兔",
+      "color": "#9A3412",
+      "badgeText": "叛"
+    }
+  ],
+  "phases": [
+    {
+      "phaseNo": 1,
+      "title": "第一幕：克扣军饷激起哗变 · 哱拜席卷河西四十七堡勾连河套",
+      "dateLabel": "万历二十年（1592）二月—三月",
+      "year": 1592,
+      "narrative": "宁夏卫边军戍守苦寒而巡抚党馨刻薄寡恩、拖欠冬春粮饷长达数月。二月十八日军士刘东阳、许朝哗变杀党馨，幕后主谋——蓄养三千苍头家丁的蒙古降将哱拜父子趁机接管全城军权，逼总兵张维忠自缢！叛军四出夺取中卫、广武、玉泉营等黄河西岸四十七座城堡，仅剩灵州参将萧如薰孤城死守；哱拜更遣使重金贿赂河套蒙古首领著力兔，许诺割让灵州与花马池换取蒙古铁骑南下夹击明军！",
+      "whyKeyPoint": "为啥一场普通讨饷兵变瞬间升级为国家级边疆危机？宁夏镇扼守贺兰山与河套平原咽喉，一旦哱拜把灵州与花马池长城缺口卖给河套蒙古，陕甘与关中门户将彻底洞开！",
+      "camera": {
+        "center": [106.35, 38.25],
+        "zoom": 6.8,
+        "pitch": 36,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-northwest-army",
+        "leftLabel": "孤守灵州之萧如薰部",
+        "leftPower": 28,
+        "rightFactionId": "ningxia-mutineers",
+        "rightLabel": "席卷四十七堡之哱拜叛军与河套游骑",
+        "rightPower": 72
+      },
+      "routes": [
+        {
+          "id": "r-nx1-rebel-sweep",
+          "order": 1,
+          "factionId": "ningxia-mutineers",
+          "type": "assault",
+          "label": "哱承恩、许朝自宁夏镇南北分兵，旬日连陷玉泉营、广武与中卫四十七堡",
+          "commander": "哱承恩 · 许朝",
+          "coordinates": [
+            [106.27, 38.47],
+            [106.02, 38.05],
+            [105.19, 37.51]
+          ]
+        },
+        {
+          "id": "r-nx1-lingzhou-attack",
+          "order": 2,
+          "factionId": "ningxia-mutineers",
+          "type": "assault",
+          "label": "叛军渡黄河猛攻战略咽喉灵州，参将萧如薰携妻王氏散家财死守待援",
+          "commander": "刘东阳 · 哱承恩",
+          "coordinates": [
+            [106.27, 38.47],
+            [106.34, 38.09]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-nx1-ningxia-mutiny",
+          "kind": "siege",
+          "label": "宁夏镇哗变据城",
+          "subLabel": "哱拜拥三千精锐家丁叛明",
+          "coordinates": [106.27, 38.47],
+          "color": "#9A3412"
+        },
+        {
+          "id": "m-nx1-lingzhou-hold",
+          "kind": "pass",
+          "label": "灵州咽喉死守",
+          "subLabel": "萧如薰挡住叛军南下关中通道",
+          "coordinates": [106.34, 38.09],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 2,
+      "title": "第二幕：收复外围四十七堡 · 李如松率辽东铁骑星夜抵宁夏",
+      "dateLabel": "万历二十年（1592）四月—六月",
+      "year": 1592,
+      "narrative": "三边总督魏学曾迅速自固原北上驰援灵州，分兵收复中卫、广武等外围四十七堡与黄河渡口，将叛军压缩回宁夏镇孤城之内！然而宁夏城高三丈六尺、厚两丈余，哱拜家丁悍不畏死，明军云梯仰攻伤亡惨重久攻不下。万历帝采纳兵部尚书石星建议，特命将门虎子李如松为宁夏总兵兼提督陕西讨逆军务，携辽东、宣大精锐铁骑与火炮部队星夜西进，于六月抵达宁夏城下，与老将麻贵并肩接管前线攻势！",
+      "whyKeyPoint": "为啥宁夏坚城靠普通步兵强攻根本打不下来？宁夏卫乃明初防御北元修筑的九边顶级要塞，墙体用黄土糯米汁千层夯筑，普通将军炮轰上去只留白印，且城内储粮充足。",
+      "camera": {
+        "center": [106.6, 37.9],
+        "zoom": 6.4,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-northwest-army",
+        "leftLabel": "收复外围并获辽东援军之明军",
+        "leftPower": 60,
+        "rightFactionId": "ningxia-mutineers",
+        "rightLabel": "退守宁夏坚城待蒙援之哱拜军",
+        "rightPower": 40
+      },
+      "routes": [
+        {
+          "id": "r-nx2-weixuezeng",
+          "order": 1,
+          "factionId": "ming-northwest-army",
+          "type": "assault",
+          "label": "魏学曾自固原疾趋灵州解围，分兵收复中卫等外围四十七堡锁死河渡",
+          "commander": "魏学曾 · 麻贵",
+          "coordinates": [
+            [106.28, 36.01],
+            [106.34, 38.09],
+            [106.27, 38.47]
+          ]
+        },
+        {
+          "id": "r-nx2-lirusong-arrive",
+          "order": 2,
+          "factionId": "ming-northwest-army",
+          "type": "assault",
+          "label": "提督李如松统辽东宣大精锐铁骑与火器营经榆林横跨陕北驰抵宁夏城下",
+          "commander": "李如松",
+          "coordinates": [
+            [109.73, 38.28],
+            [107.60, 37.85],
+            [106.27, 38.47]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-nx2-siege-ring",
+          "kind": "siege",
+          "label": "合围宁夏孤城",
+          "subLabel": "外围四十七堡全部收复",
+          "coordinates": [106.27, 38.47],
+          "color": "#B83B2A"
+        }
+      ]
+    },
+    {
+      "phaseNo": 3,
+      "title": "第三幕：沙湃口痛击河套三万援骑 · 十七里长堤引黄河灌城",
+      "dateLabel": "万历二十年（1592）七月—八月",
+      "year": 1592,
+      "narrative": "七月，河套首领著力兔、打正果真亲率三万蒙古铁骑自镇北堡、沙湃口南下救援哱拜！李如松与麻贵当机立断：留主力锁城，亲率辽东及延绥精骑迎北阻击，于张亮堡、沙湃口血战竟日，以虎蹲炮与铁骑冲锋斩首数百级，一路追杀出贺兰山北口，彻底粉碎蒙叛合流迷梦！与此同时，接任总督叶梦熊拍板献出绝杀奇策——调民夫数万环宁夏城筑起周长十七里、高一丈七尺的巨型围堤，八月初决开汉延渠与唐徕渠引滔滔黄河水倒灌城池，城内外水深八九尺，大片城墙轰然崩塌！",
+      "whyKeyPoint": "为啥“引黄灌城”能一招毙命？银川平原地势西高东低且宁夏古城洼于引黄干渠，环城筑堤蓄水后，再坚固的夯土城墙在九尺深水浸泡一月后也会化为泥浆坍塌！",
+      "camera": {
+        "center": [106.32, 38.58],
+        "zoom": 7.8,
+        "pitch": 40,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-northwest-army",
+        "leftLabel": "破蒙援且筑堤蓄水之叶梦熊李如松军",
+        "leftPower": 78,
+        "rightFactionId": "ningxia-mutineers",
+        "rightLabel": "外援断绝、城垣泡塌之哱拜残军",
+        "rightPower": 22
+      },
+      "routes": [
+        {
+          "id": "r-nx3-ordos-raid",
+          "order": 1,
+          "factionId": "ningxia-mutineers",
+          "type": "assault",
+          "label": "河套首领著力兔率三万蒙古骑兵自镇北堡南扑沙湃口企图解宁夏之围",
+          "commander": "著力兔 · 庄秃赖",
+          "coordinates": [
+            [106.65, 39.25],
+            [106.38, 38.78]
+          ]
+        },
+        {
+          "id": "r-nx3-lirusong-intercept",
+          "order": 2,
+          "factionId": "ming-northwest-army",
+          "type": "ambush",
+          "label": "李如松、麻贵率铁骑北迎沙湃口大破蒙古三万援军，追逐出贺兰山关口！",
+          "commander": "李如松 · 麻贵",
+          "coordinates": [
+            [106.27, 38.47],
+            [106.38, 38.78],
+            [106.58, 39.12]
+          ]
+        },
+        {
+          "id": "r-nx3-yellow-river-flood",
+          "order": 3,
+          "factionId": "ming-northwest-army",
+          "type": "naval",
+          "label": "叶梦熊筑十七里环城大堤，自黄河唐徕渠引水倒灌宁夏城泡塌城垣！",
+          "commander": "叶梦熊 · 梅国祯",
+          "coordinates": [
+            [106.42, 38.35],
+            [106.33, 38.43],
+            [106.27, 38.47]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-nx3-shapaikou",
+          "kind": "clash",
+          "label": "沙湃口破河套援骑",
+          "subLabel": "斩断哱拜最后草原外援",
+          "coordinates": [106.38, 38.78],
+          "color": "#B83B2A"
+        },
+        {
+          "id": "m-nx3-flood-dike",
+          "kind": "cutoff",
+          "label": "十七里长堤引黄灌城",
+          "subLabel": "水深九尺泡塌宁夏夯土城墙",
+          "coordinates": [106.29, 38.45],
+          "color": "#0284C7"
+        }
+      ]
+    },
+    {
+      "phaseNo": 4,
+      "title": "第四幕：分化瓦解与死士登城 · 火焚哱拜府邸西北底定",
+      "dateLabel": "万历二十年（1592）九月",
+      "year": 1592,
+      "narrative": "大水围灌月余，城中百姓饥殍满道，城墙接连崩塌百余丈。监军御史梅国祯与李如松遣间谍入城实施反间计，诱使哱承恩猜忌火并杀死同党许朝、刘东阳悬首请降！九月十七日，李如松与杨文乘势率敢死队攀越北门崩口冲入大城，将反复无常的哱承恩当场生擒，随即重兵包围哱拜宅第纵火猛攻，哱拜自焚毙命！捷报飞传紫禁城，宁夏重归安定，而李如松未及庆功便奉诏千里东驰鸭绿江迎战丰臣秀吉侵朝大军！",
+      "whyKeyPoint": "为啥平定宁夏对万历三大征全局至关重要？若宁夏拖延至冬季不决，大明将被迫在西北与朝鲜东西两线同时作战；九月速胜让李如松得以率百战精骑在十二月整建制投入平壤决战！",
+      "camera": {
+        "center": [106.27, 38.47],
+        "zoom": 7.5,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "strengthComparison": {
+        "leftFactionId": "ming-northwest-army",
+        "leftLabel": "破城肃清叛党之李如松大军",
+        "leftPower": 90,
+        "rightFactionId": "ningxia-mutineers",
+        "rightLabel": "内讧瓦解自焚覆灭之哱拜残部",
+        "rightPower": 10
+      },
+      "routes": [
+        {
+          "id": "r-nx4-storm-city",
+          "order": 1,
+          "factionId": "ming-northwest-army",
+          "type": "assault",
+          "label": "李如松率辽东死士自北门水毁缺口登城，擒哱承恩、火焚哱拜府邸平定全镇",
+          "commander": "李如松 · 杨文 · 萧如薰",
+          "coordinates": [
+            [106.28, 38.52],
+            [106.27, 38.47]
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "m-nx4-victory",
+          "kind": "clash",
+          "label": "宁夏城克复 · 哱拜覆灭",
+          "subLabel": "三大征首战告捷 · 旋师东援朝鲜",
+          "coordinates": [106.27, 38.47],
+          "color": "#B83B2A"
+        }
+      ]
+    }
+  ]
+}

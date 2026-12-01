@@ -952,5 +952,23 @@
     "type": "port",
     "coordinates": [120.161, 23.001],
     "strategicNote": "1661年四月郑成功率两万五千水师乘大潮驶入鹿耳门，围困九个月迫荷兰总督揆一签字投降，宝岛台湾重归中华！"
+  },
+  {
+    "id": "place-ningxia",
+    "ancientName": "宁夏镇（银川卫）",
+    "aliases": ["九边宁夏重镇", "贺兰山门户"],
+    "modernName": "宁夏银川",
+    "type": "garrison-nine",
+    "coordinates": [106.27, 38.47],
+    "strategicNote": "明代九边四大核心重镇之一，西屏贺兰、东引黄河灌渠；1592年总督叶梦熊与提督李如松筑堤十七里引黄河水灌城平定哱拜兵变。"
+  },
+  {
+    "id": "place-loushanguan",
+    "ancientName": "播州娄山关",
+    "aliases": ["黔北第一险隘"],
+    "modernName": "贵州遵义汇川区板桥娄山关",
+    "type": "pass",
+    "coordinates": [106.82, 28.14],
+    "strategicNote": "大娄山脉主峰咽喉，万峰插天中通一线；1600年平播之战名将刘綎奇兵攀越九盘山夹击攻破此关，打开海龙囤北大门。"
   }
 ]

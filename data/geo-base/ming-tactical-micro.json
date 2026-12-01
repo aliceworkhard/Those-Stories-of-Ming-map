@@ -40,6 +40,24 @@
       "center": [120.165, 23.008],
       "zoom": 10.6,
       "pitch": 38
+    },
+    "cmp-1410-yongle-mobei": {
+      "title": "忽兰忽失温神机营连环火铳与三大营仰攻破阵态势",
+      "center": [107.18, 47.68],
+      "zoom": 9.8,
+      "pitch": 40
+    },
+    "cmp-1592-ningxia-bobai": {
+      "title": "宁夏镇十七里环城蓄水长堤与引黄灌城决口点",
+      "center": [106.28, 38.47],
+      "zoom": 10.2,
+      "pitch": 38
+    },
+    "cmp-1600-bozhou-hailongtun": {
+      "title": "海龙囤三十六步飞虎关天梯与后山绝壁夜雨攀岩奇袭线",
+      "center": [106.822, 27.812],
+      "zoom": 11.2,
+      "pitch": 44
     }
   },
   "features": [
@@ -254,6 +272,70 @@
         "color": "#9E2318"
       },
       "geometry": { "type": "Point", "coordinates": [120.161, 23.001] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tac-hulan-shenjiying",
+        "campaignId": "cmp-1410-yongle-mobei",
+        "tacKind": "artillery-point",
+        "label": "柳升神机营火铳连环齐射阵位",
+        "subNote": "世界早期成建制火器野战 · 万铳轰碎瓦剌马哈木俯冲重骑",
+        "color": "#9E2318"
+      },
+      "geometry": { "type": "Point", "coordinates": [107.172, 47.668] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tac-ningxia-ring-dike",
+        "campaignId": "cmp-1592-ningxia-bobai",
+        "tacKind": "trench-line",
+        "label": "叶梦熊环宁夏城十七里蓄水长堤",
+        "subNote": "决引唐徕·汉延二渠黄河水倒灌九尺 · 泡塌北门百余丈城垣",
+        "color": "#0284C7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [106.242, 38.492],
+          [106.298, 38.492],
+          [106.298, 38.448],
+          [106.242, 38.448],
+          [106.242, 38.492]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tac-hailongtun-feihuguan",
+        "campaignId": "cmp-1600-bozhou-hailongtun",
+        "tacKind": "artillery-point",
+        "label": "前山飞龙关·三十六步飞虎关仰攻火网",
+        "subNote": "刘綎重炮昼夜仰轰吸引播军全部主力于东麓绝径",
+        "color": "#9E2318"
+      },
+      "geometry": { "type": "Point", "coordinates": [106.831, 27.813] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tac-hailongtun-rear-cliff",
+        "campaignId": "cmp-1600-bozhou-hailongtun",
+        "tacKind": "wind-line",
+        "label": "后山万丈绝崖夜雨铁钩攀登秘线",
+        "subNote": "六月初五夜陈璘·吴广死士乘雾攀岩突入内城一剑封喉",
+        "color": "#EA580C"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [106.808, 27.809],
+          [106.816, 27.811],
+          [106.821, 27.812]
+        ]
+      }
     }
   ]
 }
