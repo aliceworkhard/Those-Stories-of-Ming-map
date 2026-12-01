@@ -1,9 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BookOpen, ExternalLink, MapPin, Swords, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
-import { ALL_CAMPAIGNS, ALL_EVENTS, BOOK_TOC } from '@/lib/atlasData';
+import {
+  ALL_CAMPAIGNS,
+  ALL_EVENTS,
+  BOOK_TOC,
+  CAMPAIGN_MAP,
+  CHAPTER_MAP,
+  EVENT_MAP,
+} from '@/lib/atlasData';
 import { useAtlasStore } from '@/store/useAtlasStore';
 
 // Hoisted static indexes computed once at module load (0 per-mount cost!)
@@ -28,10 +35,30 @@ function BookTocModalInner() {
 
   const isOpen = useAtlasStore((s) => s.isTocModalOpen);
   const setTocModalOpen = useAtlasStore((s) => s.setTocModalOpen);
+  const selectedEventId = useAtlasStore((s) => s.selectedEventId);
+  const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
   const selectEvent = useAtlasStore((s) => s.selectEvent);
   const startCampaign = useAtlasStore((s) => s.startCampaign);
   const exitCampaign = useAtlasStore((s) => s.exitCampaign);
   const theme = useAtlasStore((s) => s.theme);
+
+  // Auto-focus current event/campaign's volume & support Escape to close
+  useEffect(() => {
+    if (!isOpen) return;
+    const cmp = activeCampaignId ? CAMPAIGN_MAP[activeCampaignId] : null;
+    const evt = selectedEventId ? EVENT_MAP[selectedEventId] : null;
+    const anchorId = cmp?.chapterIds[0] ?? evt?.bookLens.chapterIds[0];
+    const ch = anchorId ? CHAPTER_MAP[anchorId] : null;
+    if (ch?.volumeNo) {
+      setSelectedVolume(ch.volumeNo);
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTocModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, activeCampaignId, selectedEventId, setTocModalOpen]);
 
   if (!isOpen) return null;
 

@@ -1239,6 +1239,11 @@ function MingMapCanvasInner() {
       map.once('styledata', () => {
         styleReadyRef.current = true;
         mountAndSyncFullStyle(map);
+        const wants3D = is3D && perfMode !== 'eco';
+        const targetPitch = wants3D ? Math.max(map.getPitch(), 36) : 0;
+        if (Math.abs(map.getPitch() - targetPitch) > 0.5) {
+          map.easeTo({ pitch: targetPitch, bearing: 0, duration: 420 });
+        }
         startDirectorLoopRef.current();
       });
       return;
@@ -1247,8 +1252,9 @@ function MingMapCanvasInner() {
     if (prev3DRef.current !== is3D) {
       prev3DRef.current = is3D;
       terrainSuspendedRef.current = false;
+      const wants3D = is3D && perfMode !== 'eco';
       if (styleReadyRef.current) {
-        if (is3D && perfMode !== 'eco') {
+        if (wants3D) {
           if (ensureTerrainDemSource(map, perfMode)) {
             map.setTerrain({
               source: 'terrain-dem',
@@ -1259,6 +1265,11 @@ function MingMapCanvasInner() {
           map.setTerrain(null);
         }
       }
+      map.easeTo({
+        pitch: wants3D ? 38 : 0,
+        bearing: 0,
+        duration: 460,
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, is3D, perfMode]);
@@ -1530,17 +1541,18 @@ function MingMapCanvasInner() {
     }
   }, [isCampaignPlaying]);
 
-  // 7. Execute Declarative Camera FlyTo Commands (with Mobile Upper-Viewport Sheet Padding!)
+  // 7. Execute Declarative Camera FlyTo Commands ONLY when a new `cameraCommand` is dispatched!
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !cameraCommand) return;
+    const st = useAtlasStore.getState();
     const { pose } = cameraCommand;
-    const use3D = is3D && perfMode !== 'eco';
+    const use3D = st.is3D && st.perfMode !== 'eco';
     const canvas = map.getCanvas();
     const width = canvas.clientWidth || 1280;
     const height = canvas.clientHeight || 800;
     const isMobile = width < 640;
-    const drawerOpenNow = useAtlasStore.getState().isDrawerOpen;
+    const drawerOpenNow = st.isDrawerOpen;
 
     map.flyTo({
       center: pose.center,
@@ -1559,7 +1571,7 @@ function MingMapCanvasInner() {
       duration: 950,
       essential: true,
     });
-  }, [cameraCommand, is3D, perfMode]);
+  }, [cameraCommand]);
 
   return (
     <div

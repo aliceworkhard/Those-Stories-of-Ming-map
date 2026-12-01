@@ -1,6 +1,7 @@
 /**
  * Zero-dependency Web Speech API Chinese Storytelling Narrator ("明月说书旁白").
- * Tracks live playback state so any UI button can cleanly toggle & stop speech immediately.
+ * Tracks live playback state & chunks long paragraphs by sentence so Chromium
+ * desktop engines never stall at the ~15-second utterance cutoff!
  */
 
 export interface NarrationState {
@@ -11,7 +12,7 @@ export interface NarrationState {
 type NarrationListener = (state: NarrationState) => void;
 
 let currentState: NarrationState = { isSpeaking: false, source: null };
-let activeUtterance: SpeechSynthesisUtterance | null = null;
+let narrationGen = 0;
 const listeners = new Set<NarrationListener>();
 
 function emitNarrationState(next: NarrationState): void {
@@ -49,7 +50,7 @@ export function subscribeNarrationState(
 }
 
 export function stopAtlasNarration(): void {
-  activeUtterance = null;
+  narrationGen += 1;
   if (isSpeechSupported()) {
     try {
       // Chrome/Edge quirk: resume before cancel ensures paused/stuck queues flush immediately
@@ -81,6 +82,27 @@ function pickBestChineseVoice(): SpeechSynthesisVoice | null {
   return preferred ?? zhVoices.find((v) => /CN/i.test(v.lang)) ?? zhVoices[0];
 }
 
+function splitSpeechChunks(text: string, maxLen = 110): string[] {
+  const sentences = text
+    .split(/(?<=[。！？；!?])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sentences.length <= 1) return [text];
+
+  const chunks: string[] = [];
+  let current = '';
+  for (const s of sentences) {
+    if (current && current.length + s.length > maxLen) {
+      chunks.push(current);
+      current = s;
+    } else {
+      current += s;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks.length > 0 ? chunks : [text];
+}
+
 export function speakAtlasText(
   text: string,
   rate = 1.06,
@@ -91,35 +113,47 @@ export function speakAtlasText(
   if (!cleaned) return;
 
   try {
+    narrationGen += 1;
+    const myGen = narrationGen;
+
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
     }
     window.speechSynthesis.cancel();
 
-    const utter = new window.SpeechSynthesisUtterance(cleaned);
-    utter.lang = 'zh-CN';
-    utter.rate = Math.max(0.85, Math.min(1.45, rate));
-    utter.pitch = 1.0;
+    const chunks = splitSpeechChunks(cleaned);
     const voice = pickBestChineseVoice();
-    if (voice) {
-      utter.voice = voice;
-    }
+    const clampedRate = Math.max(0.85, Math.min(1.45, rate));
 
-    activeUtterance = utter;
     emitNarrationState({ isSpeaking: true, source });
 
-    const finishIfCurrent = () => {
-      if (activeUtterance === utter) {
-        activeUtterance = null;
+    let idx = 0;
+    const speakNext = () => {
+      if (myGen !== narrationGen) return;
+      if (idx >= chunks.length) {
         emitNarrationState({ isSpeaking: false, source: null });
+        return;
       }
+      const utter = new window.SpeechSynthesisUtterance(chunks[idx++]);
+      utter.lang = 'zh-CN';
+      utter.rate = clampedRate;
+      utter.pitch = 1.0;
+      if (voice) {
+        utter.voice = voice;
+      }
+      utter.onend = () => {
+        if (myGen !== narrationGen) return;
+        speakNext();
+      };
+      utter.onerror = () => {
+        if (myGen !== narrationGen) return;
+        emitNarrationState({ isSpeaking: false, source: null });
+      };
+      window.speechSynthesis.speak(utter);
     };
-    utter.onend = finishIfCurrent;
-    utter.onerror = finishIfCurrent;
 
-    window.speechSynthesis.speak(utter);
+    speakNext();
   } catch {
-    activeUtterance = null;
     emitNarrationState({ isSpeaking: false, source: null });
   }
 }

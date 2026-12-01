@@ -4,6 +4,22 @@
 
 ---
 
+## [v1.4.4] — 2026-12-01 · 3D 镜头原地俯仰防瞬移、主流笔记本响应式零遮挡与双工坊一致性修复
+
+### 🐛 问题修复与体验打磨 (Bug Fixes & UX Polish)
+- **🧭 修复点击「3D山川」/ 性能档位镜头瞬移与 URL 战役深链冷启动丢视野 Bug (`useAtlasStore.ts`, `MingMapCanvas.tsx`)**：
+  - 修复通过 `?campaign=...` 深度直链冷启动访问时，初始开篇 `cameraCommand` 覆盖战役 `fitBounds` 导致镜头停留在江淮的缺陷；
+  - 移除切换 3D 与性能档位时覆盖旧 `cameraCommand` 的逻辑，改为在当前视野中心与缩放层级下原地平滑过渡 `pitch` 俯仰角。
+- **💻 修复 `1024px–1440px` 主流笔记本视口顶栏与底部播控坞挤压遮挡 (`TopAtlasBar.tsx`, `CampaignPlayer.tsx`, `StoryTourPlayer.tsx`, `CharacterOdysseyPlayer.tsx`)**：
+  - 锁定品牌年份与版本徽标 `shrink-0` 防止截断，优化 `1024px–1535px` 断点下的顶栏胶囊密度与二级入口排布，消除左右胶囊碰撞；
+  - 右侧面板展开时，底部战役/全史/人物播控坞自动对齐至左侧可视地图中心，彻底消除对右侧详笺与右下角缩放指南针控件的遮挡。
+- **🖌️ 修复「擦写工坊」异步切片竞态与弱网分包重试 + 双工坊清晰度同步 (`TerritoryPainterStudio.tsx`, `CampaignBuilderStudio.tsx`, `territoryData.ts`)**：
+  - 擦写工坊切换基准切片改为等待异步拓扑分包就绪后再载入，避免误载入 `1356` 占位版图；`territoryData.ts` 新增瞬态重试与失败清理，避免冷启动深链闪现错误朝代版图；双工坊同步开启高分屏 `pixelRatio` 与 WebGL `antialias: true`。
+- **⌨️ 弹窗与语音细节增强 (`BookTocModal.tsx`, `ShareAtlasModal.tsx`, `ReleaseNotesModal.tsx`, `narrator.ts`)**：
+  - 《原著目录》弹窗打开时自动切换至当前事件/战役所处的卷次（第壹部～第柒部），全部模态框支持 `Esc` 键关闭；长篇语音旁白按句切分播报队列，消除桌面端 Chromium 长文本 15 秒静默中断隐患。
+
+---
+
 ## [v1.4.3] — 2026-11-28 · 高分屏 1:1 原生视网膜超清渲染与 WebGL 抗锯齿修复
 
 ### 🔍 清晰度修复 (HiDPI & Visual Crispness)
@@ -84,7 +100,7 @@
 
 ### ✨ 新增特性 (New Features)
 - **🔗 全状态 URL 深度直链双向同步 (`src/lib/urlState.ts`)**：
-  - 支持通过 URL 参数直接定位并分享任意历史年份、五维事件、分幕战役与人物一生足迹（如 `?campaign=cmp-1619-sarhu&phase=1`、`?event=evt-1449-beijing-defense`、`?character=chr-wang-yangming&stop=2`）。
+  - 支持通过 URL 参数直接定位并分享任意历史年份、五维事件、分幕战役与人物一生足迹（如 `?campaign=cmp-1619-sarhu&phase=1`、`?event=evt-1449-beijing-defense`、`?character=char-wang-yangming&stop=2`）。
   - 采用轻量防抖 `history.replaceState` 实时同步地址栏，零路由重挂载开销，复制浏览器地址即可精准分享当前战局。
 - **🖼️ 一键生成「宣纸朱印战报 / 史鉴分享卡」(`ShareAtlasModal.tsx`)**：
   - 顶栏、事件详情抽屉与战役沙盘均新增 **「分享」** 入口，支持一键复制直达链接，或实时无损截取当前 WebGL 地图画面，自动合成带古典双栏朱砂边框、篆书印章、核心因果解读与专属直链的 `1200×720` 高清 PNG 战报长图并下载保存。
@@ -109,6 +125,6 @@
 - **📖 106 个五维历史大小事件 & 全书 7 部 157 章锚点索引**：
   - 每个事件均配备时空古今坐标、「为啥会这样？」（山川地缘锁钥 + 制度局势动因 + 跨时空因果飞弧）以及「当年明月导读 vs 正史考据」双视角。
 - **👣 12 位风云人物一生足迹 & 大明制度专题层**：
-  - 内置朱元璋、朱棣、郑和、于谦、王阳明、杨慎、戚继光、海瑞、张居正、袁崇焕、徐霞客、郑成功人生轨迹，以及洪武藩王封地、明长城九边防区、夺淮故黄河与京杭大运河图层。
+  - 内置朱元璋、朱棣、郑和、于谦、王阳明、杨慎、戚继光、海瑞、张居正、袁崇焕、孙传庭、徐霞客人生轨迹，以及洪武藩王封地、明长城九边防区、夺淮故黄河与京杭大运河图层。
 - **🖌️ 开源 Web GIS 制图工具「舆图画笔擦写工坊 (`/dev/territory-painter`)」与双轨部署套件**：
   - 支持海岸线自动锁边、多政权互斥擦写、参考底图半透明叠印描摹与 TopoJSON 导出；内置 GitHub Actions CI 及 `deploy/` Docker + Caddy 自动 HTTPS 生产部署包。

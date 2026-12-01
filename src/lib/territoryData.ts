@@ -5,10 +5,14 @@ import type { TerritorySnapshotMeta } from '@/types/ming';
 export const TERRITORY_INDEX =
   territoriesIndexJson as unknown as TerritorySnapshotMeta[];
 
-const FALLBACK_1356_GEOJSON = ter1356 as unknown as GeoJSON.FeatureCollection;
+const BUNDLED_1356_GEOJSON = ter1356 as unknown as GeoJSON.FeatureCollection;
+const EMPTY_GEOJSON: GeoJSON.FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [],
+};
 
 const loadedGeoJsonByFile: Record<string, GeoJSON.FeatureCollection> = {
-  'ter-1356.json': FALLBACK_1356_GEOJSON,
+  'ter-1356.json': BUNDLED_1356_GEOJSON,
 };
 
 const inFlightByFile: Partial<Record<string, Promise<GeoJSON.FeatureCollection>>> =
@@ -43,7 +47,7 @@ export const TERRITORY_SNAPSHOT_BY_ID: Record<
     meta.snapshotId,
     {
       meta,
-      geojson: loadedGeoJsonByFile[meta.file] ?? FALLBACK_1356_GEOJSON,
+      geojson: loadedGeoJsonByFile[meta.file] ?? EMPTY_GEOJSON,
     },
   ])
 );
@@ -81,10 +85,20 @@ export async function ensureTerritoryFileLoaded(
   if (existing) return existing;
 
   const loader = TERRITORY_CHUNK_LOADERS[fileName];
-  if (!loader) return FALLBACK_1356_GEOJSON;
+  if (!loader) return EMPTY_GEOJSON;
 
-  const promise = loader()
+  const loadWithRetry = async (): Promise<{ default: unknown }> => {
+    try {
+      return await loader();
+    } catch {
+      await new Promise((r) => setTimeout(r, 350));
+      return await loader();
+    }
+  };
+
+  const promise = loadWithRetry()
     .then((mod) => {
+      delete inFlightByFile[fileName];
       const fc = (mod.default ?? mod) as GeoJSON.FeatureCollection;
       loadedGeoJsonByFile[fileName] = fc;
       const updatedIds: string[] = [];
@@ -100,7 +114,11 @@ export async function ensureTerritoryFileLoaded(
       }
       return fc;
     })
-    .catch(() => FALLBACK_1356_GEOJSON);
+    .catch(() => {
+      // Clear failed promise so subsequent timeline visits can retry cleanly
+      delete inFlightByFile[fileName];
+      return EMPTY_GEOJSON;
+    });
 
   inFlightByFile[fileName] = promise;
   return promise;
@@ -183,7 +201,7 @@ export function getSnapshotForYear(year: number): {
   return (
     TERRITORY_SNAPSHOT_BY_ID[matched.snapshotId] ?? {
       meta: matched,
-      geojson: loadedGeoJsonByFile[matched.file] ?? FALLBACK_1356_GEOJSON,
+      geojson: loadedGeoJsonByFile[matched.file] ?? EMPTY_GEOJSON,
     }
   );
 }

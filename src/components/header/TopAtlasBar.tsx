@@ -52,9 +52,9 @@ const TopBarBrandTitle = React.memo(function TopBarBrandTitle({
   const snapshotMeta = getSnapshotMetaForYear(currentYear);
 
   return (
-    <div className="min-w-0">
+    <div className="shrink-0">
       <div className="flex items-center gap-1 sm:gap-1.5">
-        <h1 className="font-serif font-bold text-xs sm:text-base tracking-wide truncate">
+        <h1 className="font-serif font-bold text-xs sm:text-base tracking-wide whitespace-nowrap">
           {SITE_CONFIG.title}
         </h1>
         <span className="px-1.5 py-0.5 rounded bg-[#9E2318]/12 text-[#9E2318] dark:text-amber-300 dark:bg-amber-400/15 border border-current/20 text-[10px] sm:text-[11px] font-bold tabular-nums shrink-0">
@@ -199,9 +199,9 @@ function TopAtlasBarInner() {
         {/* ROW 1: Desktop Full Command Bar / Mobile Brand + Quick Map Tools  */}
         {/* ================================================================= */}
         <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-          {/* Left Pill: Brand + (Desktop lg+: Mode Selectors & Community Links) */}
+          {/* Left Pill: Brand + (Desktop xl+: Mode Selectors & Community Links) */}
           <div
-            className={`pointer-events-auto flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border shadow-lg min-w-0 ${panelClass}`}
+            className={`pointer-events-auto flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border shadow-lg min-w-0 overflow-hidden ${panelClass}`}
           >
             {/* Classical Vermilion Seal */}
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-md bg-[#9E2318] border border-amber-300/80 shadow-inner flex items-center justify-center shrink-0">
@@ -212,8 +212,8 @@ function TopAtlasBarInner() {
 
             <TopBarBrandTitle onOpenReleases={handleOpenReleases} />
 
-            {/* Desktop (lg+) Primary Mode Buttons (on <lg, these live unclipped in Row 2!) */}
-            <div className="hidden lg:flex items-center gap-2 ml-0.5">
+            {/* Desktop (xl+) Primary Mode Buttons (on <xl, these live unclipped in Row 2!) */}
+            <div className="hidden xl:flex items-center gap-1.5 2xl:gap-2 ml-0.5 min-w-0 overflow-x-auto no-scrollbar">
               {/* 1. Full-History Auto-Camera Tour */}
               <button
                 type="button"
@@ -364,7 +364,7 @@ function TopAtlasBarInner() {
               {/* 3b. Open-Source Territory Painter & Campaign Builder Studios */}
               <Link
                 href="/dev/territory-painter"
-                className={`hidden xl:flex px-2.5 py-1.5 rounded-lg border text-xs font-medium items-center gap-1 shrink-0 transition cursor-pointer ${
+                className={`hidden 2xl:flex px-2.5 py-1.5 rounded-lg border text-xs font-medium items-center gap-1 shrink-0 transition cursor-pointer ${
                   isDark
                     ? 'border-amber-500/35 hover:bg-amber-500/15 text-amber-200'
                     : 'border-amber-900/25 hover:bg-amber-950/10 text-[#9E2318]'
@@ -377,7 +377,7 @@ function TopAtlasBarInner() {
 
               <Link
                 href="/dev/campaign-builder"
-                className={`hidden xl:flex px-2.5 py-1.5 rounded-lg border text-xs font-medium items-center gap-1 shrink-0 transition cursor-pointer ${
+                className={`hidden 2xl:flex px-2.5 py-1.5 rounded-lg border text-xs font-medium items-center gap-1 shrink-0 transition cursor-pointer ${
                   isDark
                     ? 'border-amber-500/35 hover:bg-amber-500/15 text-amber-200'
                     : 'border-amber-900/25 hover:bg-amber-950/10 text-[#9E2318]'
@@ -412,7 +412,8 @@ function TopAtlasBarInner() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="前往 GitHub 开源仓库并点亮 Star"
-                className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
+                title="前往 GitHub 开源仓库并点亮 Star"
+                className={`px-2 2xl:px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
                   isDark
                     ? 'border-amber-400/45 bg-slate-900 hover:bg-slate-800 text-amber-100'
                     : 'border-amber-900/30 bg-[#FFFDF7] hover:bg-amber-50 text-stone-900 shadow-2xs'
@@ -428,10 +429,10 @@ function TopAtlasBarInner() {
                 >
                   <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
                 </svg>
-                <span className="font-sans">GitHub</span>
+                <span className="hidden 2xl:inline font-sans">GitHub</span>
                 <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40 flex items-center gap-0.5 text-[11px] font-bold">
                   <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                  <span>Star</span>
+                  <span className="hidden 2xl:inline">Star</span>
                   {starCount !== null && starCount > 0 && (
                     <span className="ml-0.5 tabular-nums">{starCount}</span>
                   )}
@@ -444,14 +445,17 @@ function TopAtlasBarInner() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="前往 LINUX DO 社区专帖参与讨论与反馈"
-                className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
+                title="前往 LINUX DO 社区专帖参与讨论与反馈"
+                className={`px-2 2xl:px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 shrink-0 transition cursor-pointer ${
                   isDark
                     ? 'border-amber-400/45 bg-slate-900 hover:bg-slate-800 text-amber-200'
                     : 'border-amber-900/30 bg-[#FFFDF7] hover:bg-amber-50 text-stone-900 shadow-2xs'
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                <span className="font-sans tracking-tight">LINUX DO</span>
+                <span className="hidden 2xl:inline font-sans tracking-tight">
+                  LINUX DO
+                </span>
               </a>
             </div>
           </div>
@@ -477,7 +481,7 @@ function TopAtlasBarInner() {
                 ) : (
                   <Eye className="w-3.5 h-3.5" />
                 )}
-                <span className="hidden xl:inline">
+                <span className="hidden 2xl:inline">
                   {isImmersionMode ? '退出沉浸' : '沉浸观图'}
                 </span>
               </button>
@@ -585,9 +589,9 @@ function TopAtlasBarInner() {
         </div>
 
         {/* ================================================================= */}
-        {/* ROW 2 (Mobile & Tablet < 1024px): Unclipped Touch Navigation Strip*/}
+        {/* ROW 2 (Mobile, Tablet & Compact Laptop < 1280px): Touch Strip     */}
         {/* ================================================================= */}
-        <div className="pointer-events-auto lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <div className="pointer-events-auto xl:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {/* 1. Directory Toggle Pill (Mobile `<640px`) */}
           {!activeCampaign && (
             <button
@@ -785,6 +789,22 @@ function TopAtlasBarInner() {
             <MessageSquare className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             <span>社区讨论</span>
           </a>
+
+          {/* 9. Open-Source Creation Studios (Tablet / Compact Laptop) */}
+          <Link
+            href="/dev/territory-painter"
+            className={`hidden sm:flex px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold items-center gap-1 shrink-0 shadow-sm cursor-pointer ${panelClass}`}
+          >
+            <Brush className="w-3.5 h-3.5 text-[#B83B2A] dark:text-amber-400" />
+            <span>擦写工坊</span>
+          </Link>
+          <Link
+            href="/dev/campaign-builder"
+            className={`hidden sm:flex px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold items-center gap-1 shrink-0 shadow-sm cursor-pointer ${panelClass}`}
+          >
+            <Swords className="w-3.5 h-3.5 text-[#B83B2A] dark:text-amber-400" />
+            <span>战役工坊</span>
+          </Link>
         </div>
 
         {/* ================================================================= */}
@@ -792,7 +812,7 @@ function TopAtlasBarInner() {
         {/* ================================================================= */}
         {campaignMenuOpen && (
           <div
-            className={`pointer-events-auto fixed left-2.5 right-2.5 top-[92px] lg:left-[260px] lg:right-auto lg:top-[52px] lg:w-88 z-50 max-h-[68dvh] overflow-y-auto p-3 rounded-2xl border shadow-2xl text-xs flex flex-col gap-1.5 ${panelClass}`}
+            className={`pointer-events-auto fixed left-2.5 right-2.5 top-[92px] xl:left-[260px] xl:right-auto xl:top-[52px] xl:w-88 z-50 max-h-[68dvh] overflow-y-auto p-3 rounded-2xl border shadow-2xl text-xs flex flex-col gap-1.5 ${panelClass}`}
           >
             <div className="px-1.5 py-1 font-serif font-bold border-b border-current/12 flex items-center justify-between">
               <span>选择经典战役 · 分步箭头与局部版图推演</span>
@@ -839,7 +859,7 @@ function TopAtlasBarInner() {
 
         {characterMenuOpen && (
           <div
-            className={`pointer-events-auto fixed left-2.5 right-2.5 top-[92px] lg:left-[360px] lg:right-auto lg:top-[52px] lg:w-84 z-50 max-h-[68dvh] overflow-y-auto p-3 rounded-2xl border shadow-2xl text-xs flex flex-col gap-1.5 ${panelClass}`}
+            className={`pointer-events-auto fixed left-2.5 right-2.5 top-[92px] xl:left-[360px] xl:right-auto xl:top-[52px] xl:w-84 z-50 max-h-[68dvh] overflow-y-auto p-3 rounded-2xl border shadow-2xl text-xs flex flex-col gap-1.5 ${panelClass}`}
           >
             <div className="px-1.5 py-1 font-serif font-bold border-b border-current/12 flex items-center justify-between">
               <span>风云人物一生足迹巡礼（共 {ALL_CHARACTERS.length} 位）</span>
@@ -985,6 +1005,26 @@ function TopAtlasBarInner() {
                 />
               </label>
             ))}
+
+            {/* Quick Studio Shortcuts for 1280px–1535px (`xl` where Row 1 hides studio pills) */}
+            <div className="2xl:hidden pt-2 mt-1 border-t border-current/12 flex items-center gap-2">
+              <Link
+                href="/dev/territory-painter"
+                onClick={() => setLayerMenuOpen(false)}
+                className="flex-1 px-2.5 py-1.5 rounded-lg border border-current/20 hover:bg-current/10 font-serif font-bold flex items-center justify-center gap-1"
+              >
+                <Brush className="w-3.5 h-3.5 text-[#B83B2A] dark:text-amber-400" />
+                <span>擦写工坊</span>
+              </Link>
+              <Link
+                href="/dev/campaign-builder"
+                onClick={() => setLayerMenuOpen(false)}
+                className="flex-1 px-2.5 py-1.5 rounded-lg border border-current/20 hover:bg-current/10 font-serif font-bold flex items-center justify-center gap-1"
+              >
+                <Swords className="w-3.5 h-3.5 text-[#B83B2A] dark:text-amber-400" />
+                <span>战役工坊</span>
+              </Link>
+            </div>
           </div>
         )}
       </header>

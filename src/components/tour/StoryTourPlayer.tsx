@@ -37,6 +37,7 @@ function StoryTourPlayerInner() {
   const startCampaign = useAtlasStore((s) => s.startCampaign);
   const isNarratorEnabled = useAtlasStore((s) => s.isNarratorEnabled);
   const toggleNarrator = useAtlasStore((s) => s.toggleNarrator);
+  const isDrawerOpen = useAtlasStore((s) => s.isDrawerOpen);
   const theme = useAtlasStore((s) => s.theme);
 
   // Direct 60fps GPU `scaleX` progress bar update — ZERO React re-renders!
@@ -93,7 +94,11 @@ function StoryTourPlayerInner() {
   return (
     <section
       aria-label="全史自动运镜推演控制台"
-      className={`fixed bottom-2.5 sm:bottom-16 left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-20px)] max-w-lg rounded-2xl border shadow-2xl px-3.5 sm:px-4 py-2 sm:py-2.5 overflow-hidden ${
+      className={`fixed bottom-2.5 sm:bottom-16 left-1/2 ${
+        isDrawerOpen
+          ? 'sm:left-[calc((100vw-400px)/2)] 2xl:left-1/2'
+          : 'sm:left-1/2'
+      } -translate-x-1/2 z-30 w-[calc(100vw-20px)] max-w-lg sm:max-w-[min(32rem,calc(100vw-430px))] 2xl:max-w-lg rounded-2xl border shadow-2xl px-3.5 sm:px-4 py-2 sm:py-2.5 overflow-hidden transition-[left] duration-200 ${
         isDark
           ? 'bg-[#0D131D]/98 border-amber-500/40 text-amber-50'
           : 'bg-[#FAF5E8]/98 border-amber-900/30 text-stone-900'

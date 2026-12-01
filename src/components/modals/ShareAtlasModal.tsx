@@ -167,11 +167,24 @@ function ShareAtlasModalInner() {
     }
   };
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShareModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setShareModalOpen]);
+
   const handleDownloadPoster = () => {
     if (!posterDataUrl) return;
+    const slug = activeCampaignId
+      ? `${activeCampaignId}-p${activePhaseIndex + 1}`
+      : activeCharacterId
+      ? `${activeCharacterId}-s${activeCharacterStopIndex + 1}`
+      : selectedEventId ?? String(currentYear);
     const a = document.createElement('a');
     a.href = posterDataUrl;
-    a.download = `ming-atlas-${currentYear}.png`;
+    a.download = `ming-atlas-${slug}.png`;
     a.click();
   };
 

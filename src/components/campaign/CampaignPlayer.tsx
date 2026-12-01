@@ -548,7 +548,11 @@ function CampaignPlayerInner() {
       {/* ===================================================================== */}
       <section
         aria-label="战役推演播控与箭矢模式控制台"
-        className={`fixed bottom-2.5 sm:bottom-[62px] left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-20px)] sm:w-auto max-w-[96vw] rounded-2xl border shadow-2xl px-2.5 sm:px-3.5 py-2 overflow-hidden ${surfaceClass}`}
+        className={`fixed bottom-2.5 sm:bottom-[62px] left-1/2 ${
+          isCampaignPanelOpen
+            ? 'sm:left-[calc((100vw-410px)/2)] 2xl:left-1/2'
+            : 'sm:left-1/2'
+        } -translate-x-1/2 z-30 w-[calc(100vw-20px)] sm:w-auto sm:max-w-[calc(100vw-440px)] 2xl:max-w-[96vw] rounded-2xl border shadow-2xl px-2.5 sm:px-3 py-2 overflow-hidden transition-[left] duration-200 ${surfaceClass}`}
       >
         {/* Live GPU-Composited Phase Progress Ribbon (`scaleX` -> 0 layout reflow!) */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-current/10 overflow-hidden">

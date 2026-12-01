@@ -6,14 +6,26 @@ export interface AtlasReleaseEntry {
   highlights: string[];
 }
 
-export const CURRENT_ATLAS_VERSION = 'v1.4.3';
+export const CURRENT_ATLAS_VERSION = 'v1.4.4';
 
 export const ATLAS_RELEASES: AtlasReleaseEntry[] = [
+  {
+    version: 'v1.4.4',
+    date: '2026-12-01',
+    title: '3D 原地俯仰防瞬移 · 笔记本响应式零遮挡 · 双创作工坊一致性修复',
+    badge: '最新正式版',
+    highlights: [
+      '修复点击「3D山川」与切换「省电/均衡/极致」导致地图镜头瞬移回旧事件的 Bug，以及通过 URL 战役深链首次打开时被默认开篇镜头覆盖的 Bug：冷启动战役深链精准框选目标战场，推演与漫游中开闭 3D 原地平滑俯仰不再丢视野。',
+      '修复 1024px–1440px 笔记本视口（如 1080p@150%、2.5K@200%）顶栏左右胶囊挤压重叠、以及战役/全史/人物底坞遮挡右下角缩放罗盘与右侧面板的响应式布局问题。',
+      '修复「舆图画笔擦写工坊」首次切换非 1356 切片时的异步分包竞态 Bug，以及弱网瞬断后无法重试加载疆域分包的问题；双创作工坊同步开启高分屏 pixelRatio 与 WebGL 硬件抗锯齿。',
+      '细节体验打磨：原著目录弹窗自动定位当前事件/战役所在卷次，全部模态弹窗支持 Esc 关闭，「明月说书」长段落按句自动切分队列防 Chromium 15 秒断流。',
+    ],
+  },
   {
     version: 'v1.4.3',
     date: '2026-11-28',
     title: '高分屏 1:1 原生视网膜超清修复 · WebGL 硬件抗锯齿开启',
-    badge: '最新正式版',
+    badge: '历史版本',
     highlights: [
       '彻底解决 2K/2.5K/4K 桌面高分屏地图整体发虚问题：「均衡」模式解锁 1:1 显示器原生 `devicePixelRatio`（桌面端最高原生 2×、移动端最高原生 3×），消除画布降采样再双线性拉伸放大引发的整体模糊；仅「省电」模式主动降采样。',
       '开启 WebGL 硬件抗锯齿（`antialias: true`，省电模式关闭），斜向水系、疆域国界与行军箭矢边缘更平滑锐利。',

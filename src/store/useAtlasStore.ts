@@ -287,6 +287,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
           isDirectoryOpen: false,
           isDrawerOpen: false,
           currentYear: phase.year,
+          cameraCommand: null,
           campaignReplayNonce: s.campaignReplayNonce + 1,
         }));
       } else if (urlState.characterId && CHARACTER_MAP[urlState.characterId]) {
@@ -644,6 +645,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       isDirectoryOpen: false,
       isDrawerOpen: false,
       currentYear: phase.year,
+      cameraCommand: null,
     }));
   },
 
@@ -815,40 +817,17 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
 
   setPerfMode: (mode) => {
     const next3D = mode === 'ultra';
-    const prevSeq = get().cameraCommand?.seq ?? 0;
-    set((state) => ({
+    set({
       perfMode: mode,
       is3D: next3D,
-      cameraCommand: {
-        pose: {
-          center:
-            state.cameraCommand?.pose.center ?? SITE_CONFIG.defaultCamera.center,
-          zoom: state.cameraCommand?.pose.zoom ?? SITE_CONFIG.defaultCamera.zoom,
-          pitch: next3D ? 36 : 0,
-          bearing: 0,
-        },
-        seq: prevSeq + 1,
-      },
-    }));
+    });
     persistSnapshot(get());
   },
 
   toggle3D: () => {
+    if (get().perfMode === 'eco') return;
     const next3D = !get().is3D;
-    const prevSeq = get().cameraCommand?.seq ?? 0;
-    set((state) => ({
-      is3D: next3D,
-      cameraCommand: {
-        pose: {
-          center:
-            state.cameraCommand?.pose.center ?? SITE_CONFIG.defaultCamera.center,
-          zoom: state.cameraCommand?.pose.zoom ?? SITE_CONFIG.defaultCamera.zoom,
-          pitch: next3D ? 38 : 0,
-          bearing: 0,
-        },
-        seq: prevSeq + 1,
-      },
-    }));
+    set({ is3D: next3D });
     persistSnapshot(get());
   },
 

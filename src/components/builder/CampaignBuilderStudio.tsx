@@ -192,6 +192,9 @@ export default function CampaignBuilderStudio() {
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
+    const studioPixelRatio =
+      typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: createHistoricalBaseStyle('xuanzhi', false, 'balanced'),
@@ -199,9 +202,15 @@ export default function CampaignBuilderStudio() {
       zoom: activePhase.camera.zoom,
       pitch: 0,
       bearing: 0,
+      pixelRatio: studioPixelRatio,
+      fadeDuration: 0,
       attributionControl: false,
+      canvasContextAttributes: {
+        antialias: true,
+        powerPreference: 'high-performance',
+      },
       localIdeographFontFamily:
-        "'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif",
+        "'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif",
     });
 
     map.addControl(

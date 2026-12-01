@@ -31,6 +31,7 @@ import {
 import {
   TERRITORY_SNAPSHOT_BY_ID,
   ensureSnapshotIdLoaded,
+  isSnapshotChunkLoaded,
   scheduleWarmAllTerritoryChunks,
 } from '@/lib/territoryData';
 import { createHistoricalBaseStyle } from '@/engine/mapStyle';
@@ -154,6 +155,7 @@ export default function TerritoryPainterStudio() {
   politiesRef.current = polities;
   const strokePointsRef = useRef<LngLat[]>([]);
   const isDrawingRef = useRef(false);
+  const loadReqSeqRef = useRef(0);
 
   const activePolity = useMemo(
     () =>
@@ -190,7 +192,8 @@ export default function TerritoryPainterStudio() {
     setStatusNote('已重做擦写操作');
   };
 
-  const handleLoadSnapshot = (snapId: string) => {
+  const handleLoadSnapshot = async (snapId: string) => {
+    const reqId = ++loadReqSeqRef.current;
     setBaseSnapshotId(snapId);
     if (snapId === '__blank__') {
       const fresh: EditablePolity = {
@@ -210,6 +213,12 @@ export default function TerritoryPainterStudio() {
       setActivePolityId(fresh.polityId);
       setStatusNote('已切换至空白舆图画布，可直接落笔涂抹政权版图');
       return;
+    }
+
+    if (!isSnapshotChunkLoaded(snapId)) {
+      setStatusNote('正在加载该年代高精度州府拓扑切片…');
+      await ensureSnapshotIdLoaded(snapId);
+      if (reqId !== loadReqSeqRef.current) return;
     }
 
     const snap = TERRITORY_SNAPSHOT_BY_ID[snapId];
@@ -323,6 +332,9 @@ export default function TerritoryPainterStudio() {
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
+    const studioPixelRatio =
+      typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: createHistoricalBaseStyle('xuanzhi', false, 'balanced'),
@@ -330,11 +342,17 @@ export default function TerritoryPainterStudio() {
       zoom: 4.8,
       pitch: 0,
       bearing: 0,
+      pixelRatio: studioPixelRatio,
       minZoom: 2.6,
       maxZoom: 12,
+      fadeDuration: 0,
       attributionControl: false,
+      canvasContextAttributes: {
+        antialias: true,
+        powerPreference: 'high-performance',
+      },
       localIdeographFontFamily:
-        "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei', serif",
+        "'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif",
     });
 
     map.addControl(

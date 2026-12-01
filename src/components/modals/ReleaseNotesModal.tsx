@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ExternalLink, Sparkles, Tag, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { ATLAS_RELEASES, CURRENT_ATLAS_VERSION } from '@/data/releases';
@@ -10,6 +10,15 @@ function ReleaseNotesModalInner() {
   const isOpen = useAtlasStore((s) => s.isReleaseModalOpen);
   const setReleaseModalOpen = useAtlasStore((s) => s.setReleaseModalOpen);
   const theme = useAtlasStore((s) => s.theme);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setReleaseModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, setReleaseModalOpen]);
 
   if (!isOpen) return null;
 
