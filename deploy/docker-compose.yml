@@ -3,6 +3,8 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
+      args:
+        - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://those-stories-of-ming-map.vercel.app}
     container_name: ming-atlas-web
     restart: unless-stopped
     expose:

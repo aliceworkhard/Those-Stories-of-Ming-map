@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import TopAtlasBar from '@/components/header/TopAtlasBar';
+import WelcomeGuideBanner from '@/components/onboarding/WelcomeGuideBanner';
 import EventDirectoryPanel from '@/components/directory/EventDirectoryPanel';
 import EventDetailDrawer from '@/components/drawer/EventDetailDrawer';
 import TerritoryLegendCard from '@/components/map/TerritoryLegendCard';
@@ -13,6 +14,7 @@ import TimelineBar from '@/components/timeline/TimelineBar';
 import BookTocModal from '@/components/modals/BookTocModal';
 import ShareAtlasModal from '@/components/modals/ShareAtlasModal';
 import ReleaseNotesModal from '@/components/modals/ReleaseNotesModal';
+import { CHARACTER_MAP } from '@/lib/atlasData';
 import { buildAtlasQueryString } from '@/lib/urlState';
 import { useAtlasStore } from '@/store/useAtlasStore';
 
@@ -36,8 +38,6 @@ const MingMapCanvas = dynamic(
 );
 
 export default function AtlasWorkspace() {
-  // Subscribe ONLY to root-container visual booleans so scrubbing years / clicking events /
-  // switching phases NEVER re-renders AtlasWorkspace or its 12 sibling children!
   const isDark = useAtlasStore((s) => s.theme === 'xuanmo');
   const drawerTakesRight = useAtlasStore((s) =>
     s.activeCampaignId ? s.isCampaignPanelOpen : s.isDrawerOpen
@@ -45,6 +45,98 @@ export default function AtlasWorkspace() {
 
   useEffect(() => {
     useAtlasStore.getState().hydrateFromStorage();
+
+    // Global Desktop Keyboard Shortcuts (`Space` play/pause, `←/→` step, `3` 3D, `/` search, `Esc` exit)
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        if (e.key === 'Escape') {
+          target.blur();
+        }
+        return;
+      }
+
+      const st = useAtlasStore.getState();
+      const anyModalOpen =
+        st.isTocModalOpen || st.isShareModalOpen || st.isReleaseModalOpen;
+
+      if (e.key === 'Escape') {
+        if (anyModalOpen) return; // Handled by modal Escape listeners
+        if (st.activeCampaignId) {
+          st.exitCampaign();
+        } else if (st.isStoryTourPlaying || st.storyTourProgress > 0) {
+          st.stopStoryTour();
+        } else if (st.activeCharacterId) {
+          st.exitCharacterOdyssey();
+        } else if (st.isImmersionMode) {
+          st.toggleImmersionMode();
+        }
+        return;
+      }
+
+      if (anyModalOpen) return;
+
+      if (e.key === ' ') {
+        e.preventDefault();
+        if (st.activeCampaignId) {
+          st.setCampaignPlaying(!st.isCampaignPlaying);
+        } else if (st.isStoryTourPlaying || st.storyTourProgress > 0) {
+          st.setStoryTourPlaying(!st.isStoryTourPlaying);
+        } else {
+          st.startStoryTour();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+        if (st.activeCampaignId) {
+          st.setCampaignPlaying(false);
+          if (delta > 0) st.nextCampaignPhase();
+          else st.prevCampaignPhase();
+        } else if (st.activeCharacterId) {
+          const ch = CHARACTER_MAP[st.activeCharacterId];
+          if (ch) {
+            const nextIdx = st.activeCharacterStopIndex + delta;
+            if (nextIdx >= 0 && nextIdx < ch.stops.length) {
+              st.setCharacterStop(nextIdx);
+            }
+          }
+        } else {
+          st.stepStoryEvent(delta);
+        }
+        return;
+      }
+
+      if (e.key === '3') {
+        st.toggle3D();
+        return;
+      }
+
+      if (e.key === '/') {
+        if (st.activeCampaignId) return;
+        e.preventDefault();
+        if (!st.isDirectoryOpen) {
+          st.setDirectoryOpen(true);
+        }
+        window.requestAnimationFrame(() => {
+          const input = document.getElementById(
+            'atlas-directory-search-input'
+          ) as HTMLInputElement | null;
+          input?.focus();
+        });
+      }
+    };
+
+    window.addEventListener('keydown', onGlobalKeyDown);
 
     // Imperative zero-re-render URL query sync via Zustand subscribe (debounced 280ms)
     let timer: number | null = null;
@@ -85,6 +177,7 @@ export default function AtlasWorkspace() {
     scheduleUrlSync();
     const unsub = useAtlasStore.subscribe(scheduleUrlSync);
     return () => {
+      window.removeEventListener('keydown', onGlobalKeyDown);
       unsub();
       if (timer !== null) window.clearTimeout(timer);
     };
@@ -99,6 +192,7 @@ export default function AtlasWorkspace() {
     >
       <MingMapCanvas />
       <TopAtlasBar />
+      <WelcomeGuideBanner />
       <EventDirectoryPanel />
       <EventDetailDrawer />
       <TerritoryLegendCard />

@@ -1,3 +1,5 @@
+import { feature } from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
 import territoriesIndexJson from '@data/territories/index.json';
 import ter1356 from '@data/territories/ter-1356.json';
 import type { TerritorySnapshotMeta } from '@/types/ming';
@@ -5,11 +7,61 @@ import type { TerritorySnapshotMeta } from '@/types/ming';
 export const TERRITORY_INDEX =
   territoriesIndexJson as unknown as TerritorySnapshotMeta[];
 
-const BUNDLED_1356_GEOJSON = ter1356 as unknown as GeoJSON.FeatureCollection;
 const EMPTY_GEOJSON: GeoJSON.FeatureCollection = {
   type: 'FeatureCollection',
   features: [],
 };
+
+function normalizeRingCoords(coords: unknown): unknown {
+  if (!Array.isArray(coords)) return coords;
+  if (
+    coords.length >= 2 &&
+    typeof coords[0] === 'number' &&
+    typeof coords[1] === 'number'
+  ) {
+    return [Number(coords[0].toFixed(4)), Number(coords[1].toFixed(4))];
+  }
+  return coords.map(normalizeRingCoords);
+}
+
+/**
+ * Decodes either a compact shared-arc `TopoJSON` Topology OR a standard `GeoJSON`
+ * FeatureCollection into a clean 4-decimal WGS-84 `FeatureCollection`.
+ */
+export function decodeTerritoryGeoJSON(
+  raw: unknown
+): GeoJSON.FeatureCollection {
+  if (!raw || typeof raw !== 'object') return EMPTY_GEOJSON;
+  const obj = raw as Record<string, unknown>;
+
+  if (obj.type === 'FeatureCollection' && Array.isArray(obj.features)) {
+    return raw as GeoJSON.FeatureCollection;
+  }
+
+  if (obj.type === 'Topology' && obj.objects && typeof obj.objects === 'object') {
+    const topo = raw as Topology;
+    const firstKey = Object.keys(topo.objects)[0];
+    if (!firstKey) return EMPTY_GEOJSON;
+    const geomObj = topo.objects[firstKey] as GeometryCollection;
+    const fc = feature(topo, geomObj) as unknown as GeoJSON.FeatureCollection;
+
+    for (let i = 0; i < fc.features.length; i++) {
+      const f = fc.features[i];
+      if (f.id === undefined) f.id = i;
+      if (f.geometry && 'coordinates' in f.geometry) {
+        (f.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon).coordinates =
+          normalizeRingCoords(
+            (f.geometry as GeoJSON.Polygon | GeoJSON.MultiPolygon).coordinates
+          ) as number[][][] & number[][][][];
+      }
+    }
+    return fc;
+  }
+
+  return EMPTY_GEOJSON;
+}
+
+const BUNDLED_1356_GEOJSON = decodeTerritoryGeoJSON(ter1356);
 
 const loadedGeoJsonByFile: Record<string, GeoJSON.FeatureCollection> = {
   'ter-1356.json': BUNDLED_1356_GEOJSON,
@@ -99,7 +151,7 @@ export async function ensureTerritoryFileLoaded(
   const promise = loadWithRetry()
     .then((mod) => {
       delete inFlightByFile[fileName];
-      const fc = (mod.default ?? mod) as GeoJSON.FeatureCollection;
+      const fc = decodeTerritoryGeoJSON(mod.default ?? mod);
       loadedGeoJsonByFile[fileName] = fc;
       const updatedIds: string[] = [];
       for (const meta of TERRITORY_INDEX) {
@@ -115,7 +167,6 @@ export async function ensureTerritoryFileLoaded(
       return fc;
     })
     .catch(() => {
-      // Clear failed promise so subsequent timeline visits can retry cleanly
       delete inFlightByFile[fileName];
       return EMPTY_GEOJSON;
     });
@@ -134,8 +185,7 @@ let warmStarted = false;
 
 /**
  * Gently pre-warms remaining historical GIS territory chunks ONE BY ONE during browser
- * idle periods AFTER initial map tiles have settled — avoiding the 14x parallel parse &
- * GC spike during first interaction while keeping later timeline scrubbing instant!
+ * idle periods AFTER initial map tiles have settled.
  */
 export function scheduleWarmAllTerritoryChunks(): void {
   if (typeof window === 'undefined' || warmStarted) return;
@@ -172,7 +222,6 @@ export function scheduleWarmAllTerritoryChunks(): void {
     });
   };
 
-  // Defer warming until initial WebGL map render & vector tiles settle
   window.setTimeout(() => {
     if (typeof ric === 'function') {
       ric(loadNext, { timeout: 3000 });

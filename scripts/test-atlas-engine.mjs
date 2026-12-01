@@ -4,12 +4,35 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import polygonClipping from 'polygon-clipping';
+import { feature as topoFeature } from 'topojson-client';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 const readJson = (rel) =>
   JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+
+function normCoords(c) {
+  if (!Array.isArray(c)) return c;
+  if (c.length >= 2 && typeof c[0] === 'number' && typeof c[1] === 'number') {
+    return [Number(c[0].toFixed(4)), Number(c[1].toFixed(4))];
+  }
+  return c.map(normCoords);
+}
+
+function readTerritoryFc(rel) {
+  const raw = readJson(rel);
+  if (raw.type === 'Topology') {
+    const fc = topoFeature(raw, raw.objects[Object.keys(raw.objects)[0]]);
+    for (const f of fc.features) {
+      if (f.geometry?.coordinates) {
+        f.geometry.coordinates = normCoords(f.geometry.coordinates);
+      }
+    }
+    return fc;
+  }
+  return raw;
+}
 
 const toMp = (geom) => {
   if (!geom) return [];
@@ -87,7 +110,7 @@ console.log('  [PASS] 1. Continuous zero-gap year coverage (1344–1662)');
 const snapshots = new Map(
   terIndex.map((item) => [
     item.snapshotId,
-    readJson(`data/territories/${item.file}`),
+    readTerritoryFc(`data/territories/${item.file}`),
   ])
 );
 

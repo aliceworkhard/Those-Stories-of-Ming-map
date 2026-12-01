@@ -1,4 +1,5 @@
 import type maplibregl from 'maplibre-gl';
+import { drawQrCodeOnCanvas } from '@/lib/qrCode';
 import type { MapVisualTheme } from '@/types/ming';
 
 let activeMapInstance: maplibregl.Map | null = null;
@@ -247,18 +248,18 @@ export async function renderXuanPaperShareCard(
 
   // Summary Paragraph
   ctx.fillStyle = primaryText;
-  ctx.font = '400 16px "PingFang SC", "Microsoft YaHei", sans-serif';
-  const sumLines = wrapChineseLines(ctx, payload.summary, rw, 5);
-  cursorY += 8;
+  ctx.font = '400 15.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+  const sumLines = wrapChineseLines(ctx, payload.summary, rw, 4);
+  cursorY += 6;
   for (const line of sumLines) {
     ctx.fillText(line, rx, cursorY);
-    cursorY += 26;
+    cursorY += 25;
   }
 
   // "Why It Happened" Box
   if (payload.whyInsight) {
-    const boxY = Math.max(cursorY + 12, 392);
-    const boxH = 188;
+    const boxY = Math.max(cursorY + 8, 368);
+    const boxH = 158;
     ctx.fillStyle = isDark
       ? 'rgba(245, 158, 11, 0.10)'
       : 'rgba(158, 35, 24, 0.06)';
@@ -272,25 +273,52 @@ export async function renderXuanPaperShareCard(
     ctx.stroke();
 
     ctx.fillStyle = accentColor;
-    ctx.font = '700 16px "Noto Serif SC", "Microsoft YaHei", serif';
-    ctx.fillText('◆ 历史追问 · 胜负锁钥', rx + 16, boxY + 26);
+    ctx.font = '700 15.5px "Noto Serif SC", "Microsoft YaHei", serif';
+    ctx.fillText('◆ 历史追问 · 胜负锁钥', rx + 16, boxY + 24);
 
     ctx.fillStyle = secondaryText;
-    ctx.font = '400 14.5px "PingFang SC", "Microsoft YaHei", sans-serif';
-    const whyLines = wrapChineseLines(ctx, payload.whyInsight, rw - 32, 5);
-    let wy = boxY + 56;
+    ctx.font = '400 14px "PingFang SC", "Microsoft YaHei", sans-serif';
+    const whyLines = wrapChineseLines(ctx, payload.whyInsight, rw - 32, 4);
+    let wy = boxY + 52;
     for (const line of whyLines) {
       ctx.fillText(line, rx + 16, wy);
-      wy += 24;
+      wy += 23;
     }
   }
 
+  // Scannable QR Code Call-to-Action Card (`y = 540..644`)
+  const qrBoxSize = 102;
+  const qrX = rx + rw - qrBoxSize;
+  const qrY = 540;
+  drawQrCodeOnCanvas(
+    ctx,
+    payload.shareUrl,
+    qrX,
+    qrY,
+    qrBoxSize,
+    '#1C1917',
+    innerBorder
+  );
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = accentColor;
+  ctx.font = '700 15.5px "Noto Serif SC", "Microsoft YaHei", serif';
+  ctx.fillText('扫码直达 · 三维交互沙盘现场', rx, qrY + 24);
+
+  ctx.fillStyle = primaryText;
+  ctx.font = '500 13px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('长按或相机扫码，在浏览器中免安装体验', rx, qrY + 50);
+  ctx.fillStyle = secondaryText;
+  ctx.font = '400 12.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('动态行军箭矢 · 3D 山川地形 · 疆域局部擦写', rx, qrY + 72);
+  ctx.fillText('《明朝那些事儿》1344–1662 全七部伴读舆图', rx, qrY + 93);
+
   // Footer Deep-Link & GitHub Repo Bar (`y = 672`)
   ctx.fillStyle = secondaryText;
-  ctx.font = '500 12.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font = '500 12px "PingFang SC", "Microsoft YaHei", sans-serif';
   const cleanUrl =
-    payload.shareUrl.length > 64
-      ? `${payload.shareUrl.slice(0, 63)}…`
+    payload.shareUrl.length > 70
+      ? `${payload.shareUrl.slice(0, 69)}…`
       : payload.shareUrl;
   ctx.fillText(`🔗 现场直链：${cleanUrl}`, 48, 672);
 

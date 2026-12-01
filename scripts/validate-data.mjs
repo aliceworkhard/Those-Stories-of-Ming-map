@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { feature as topoFeature } from 'topojson-client';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -193,7 +194,11 @@ if (fs.existsSync(terIndexPath)) {
       fail(`Territory snapshot file missing: ${item.file}`);
       continue;
     }
-    const fc = JSON.parse(fs.readFileSync(fPath, 'utf8'));
+    const rawTer = JSON.parse(fs.readFileSync(fPath, 'utf8'));
+    const fc =
+      rawTer.type === 'Topology'
+        ? topoFeature(rawTer, rawTer.objects[Object.keys(rawTer.objects)[0]])
+        : rawTer;
     const totalPts = (fc.features || []).reduce(
       (sum, f) =>
         sum +

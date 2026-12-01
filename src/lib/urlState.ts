@@ -127,7 +127,7 @@ export function buildAtlasQueryString(state: ShareableAtlasStateInput): string {
 export function buildAtlasShareUrl(state: ShareableAtlasStateInput): string {
   const qs = buildAtlasQueryString(state);
   if (typeof window === 'undefined') {
-    return `https://those-stories-of-ming-map.vercel.app/${qs}`;
+    return `${SITE_CONFIG.siteUrl}/${qs}`;
   }
   return `${window.location.origin}${window.location.pathname}${qs}`;
 }

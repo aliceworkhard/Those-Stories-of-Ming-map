@@ -1,25 +1,87 @@
 /**
- * Authentic Historical GIS Territory & Waterway Verification / Compiler Entry
+ * Authentic Historical GIS Territory & Waterway Verification / TopoJSON Compiler Entry
  *
- * All territory snapshots in `data/territories/*.json` and hydrological courses
- * in `data/geo-base/ming-waterways.json` are compiled from:
- *   1. Prefectural/provincial administrative polygons transformed into exact WGS-84
- *      and boolean-unioned per historical regime (zero straight-line box approximations).
- *   2. Public-domain Natural Earth 10m river centerlines + historically documented
- *      1194-1855 Ming Yellow River (Duohuai course via Lankao -> Xuzhou -> Huai'an Qingkou -> Yuntiguan),
- *      Ming Grand Canal, and Ming Nine-Garrison Great Wall.
+ * Supports lossless 4-decimal (`0.0001°`) shared-arc TopoJSON encoding (`--pack`)
+ * as well as full vertex & topology verification across all 15 historical snapshots.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { topology } from 'topojson-server';
+import { feature } from 'topojson-client';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TER_DIR = path.resolve(__dirname, '../data/territories');
 const WATER_FILE = path.resolve(__dirname, '../data/geo-base/ming-waterways.json');
+const shouldPack = process.argv.includes('--pack');
+
+function normCoords(c) {
+  if (!Array.isArray(c)) return c;
+  if (c.length >= 2 && typeof c[0] === 'number' && typeof c[1] === 'number') {
+    return [Number(c[0].toFixed(4)), Number(c[1].toFixed(4))];
+  }
+  return c.map(normCoords);
+}
+
+function decodeToFc(raw) {
+  if (raw.type === 'Topology') {
+    const fc = feature(raw, raw.objects[Object.keys(raw.objects)[0]]);
+    for (const f of fc.features) {
+      if (f.geometry?.coordinates) {
+        f.geometry.coordinates = normCoords(f.geometry.coordinates);
+      }
+    }
+    return fc;
+  }
+  return raw;
+}
+
+function encodeLosslessTopoJSON(fc) {
+  const topo = topology({ territories: fc });
+  const deltaArcs = topo.arcs.map((arc) => {
+    let px = 0;
+    let py = 0;
+    return arc.map(([x, y]) => {
+      const ix = Math.round(x * 10000);
+      const iy = Math.round(y * 10000);
+      const dx = ix - px;
+      const dy = iy - py;
+      px = ix;
+      py = iy;
+      return [dx, dy];
+    });
+  });
+  return {
+    type: 'Topology',
+    transform: {
+      scale: [0.0001, 0.0001],
+      translate: [0, 0],
+    },
+    objects: topo.objects,
+    arcs: deltaArcs,
+  };
+}
 
 const index = JSON.parse(fs.readFileSync(path.join(TER_DIR, 'index.json'), 'utf8'));
+let beforeBytes = 0;
+let afterBytes = 0;
+
 for (const meta of index) {
-  const fc = JSON.parse(fs.readFileSync(path.join(TER_DIR, meta.file), 'utf8'));
+  const filePath = path.join(TER_DIR, meta.file);
+  const rawStr = fs.readFileSync(filePath, 'utf8');
+  beforeBytes += Buffer.byteLength(rawStr, 'utf8');
+  const rawJson = JSON.parse(rawStr);
+  const fc = decodeToFc(rawJson);
+
+  if (shouldPack) {
+    const packed = encodeLosslessTopoJSON(fc);
+    const outStr = JSON.stringify(packed);
+    fs.writeFileSync(filePath, outStr, 'utf8');
+    afterBytes += Buffer.byteLength(outStr, 'utf8');
+  } else {
+    afterBytes += Buffer.byteLength(rawStr, 'utf8');
+  }
+
   const totalVertices = fc.features.reduce(
     (sum, f) =>
       sum +
@@ -31,6 +93,12 @@ for (const meta of index) {
   );
   console.log(
     `[GIS OK] ${meta.file} (${meta.year}): ${fc.features.length} polities, ${totalVertices} WGS-84 vertices`
+  );
+}
+
+if (shouldPack) {
+  console.log(
+    `[TOPOJSON PACK] ${(beforeBytes / 1024).toFixed(1)} KB -> ${(afterBytes / 1024).toFixed(1)} KB (-${((1 - afterBytes / beforeBytes) * 100).toFixed(1)}%)`
   );
 }
 

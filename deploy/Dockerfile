@@ -15,6 +15,8 @@ RUN npm ci
 
 # Stage 2: Validate dataset & build standalone Next.js output
 FROM base AS builder
+ARG NEXT_PUBLIC_SITE_URL=https://those-stories-of-ming-map.vercel.app
+ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run validate:data && npm run build

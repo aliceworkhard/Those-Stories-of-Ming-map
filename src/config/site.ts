@@ -2,6 +2,10 @@ export const SITE_CONFIG = {
   title: '明途 · 舆图纪',
   englishTitle: 'Ming Story Atlas',
   subtitle: '《明朝那些事儿》全七部三维历史事件、疆域变迁、人物足迹与战役推演舆图',
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    'https://those-stories-of-ming-map.vercel.app'
+  ).replace(/\/+$/, ''),
   repoUrl: 'https://github.com/aliceworkhard/Those-Stories-of-Ming-map',
   repoSlug: 'aliceworkhard/Those-Stories-of-Ming-map',
   linuxDoUrl: 'https://linux.do/',

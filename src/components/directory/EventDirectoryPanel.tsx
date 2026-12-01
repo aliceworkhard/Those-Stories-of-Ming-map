@@ -208,13 +208,14 @@ function EventDirectoryPanelInner() {
         >
           <Search className="w-3.5 h-3.5 opacity-60 shrink-0" />
           <input
+            id="atlas-directory-search-input"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜事件 / 人物 / 古今地名 / 年份…"
             className="w-full bg-transparent focus:outline-none text-xs placeholder:opacity-55"
           />
-          {query && (
+          {query ? (
             <button
               type="button"
               onClick={() => setQuery('')}
@@ -223,6 +224,10 @@ function EventDirectoryPanelInner() {
             >
               <X className="w-3.5 h-3.5" />
             </button>
+          ) : (
+            <kbd className="hidden sm:inline-block px-1 py-0.2 rounded border border-current/18 text-[10px] font-mono opacity-45 shrink-0">
+              /
+            </kbd>
           )}
         </div>
 

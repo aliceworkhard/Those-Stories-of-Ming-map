@@ -30,6 +30,7 @@ import {
 } from '@/lib/atlasData';
 import {
   TERRITORY_SNAPSHOT_BY_ID,
+  decodeTerritoryGeoJSON,
   ensureSnapshotIdLoaded,
   isSnapshotChunkLoaded,
   scheduleWarmAllTerritoryChunks,
@@ -749,15 +750,18 @@ export default function TerritoryPainterStudio() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = JSON.parse(String(reader.result)) as GeoJSON.FeatureCollection;
-        const imported = featureCollectionToPolities(parsed);
+        const rawJson = JSON.parse(String(reader.result));
+        const fc = decodeTerritoryGeoJSON(rawJson);
+        const imported = featureCollectionToPolities(fc);
         if (imported.length > 0) {
           pushHistoryAndSet(imported);
           setActivePolityId(imported[0].polityId);
           setStatusNote(`已成功导入本地版图文件 ${file.name}（${imported.length} 个政权）`);
+        } else {
+          setStatusNote(`导入失败：${file.name} 中未解析到政权多边形`);
         }
       } catch {
-        setStatusNote(`导入失败：${file.name} 不是合法的 GeoJSON FeatureCollection`);
+        setStatusNote(`导入失败：${file.name} 不是合法的 GeoJSON 或 TopoJSON 版图文件`);
       }
     };
     reader.readAsText(file);

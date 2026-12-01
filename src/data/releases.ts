@@ -6,14 +6,26 @@ export interface AtlasReleaseEntry {
   highlights: string[];
 }
 
-export const CURRENT_ATLAS_VERSION = 'v1.4.4';
+export const CURRENT_ATLAS_VERSION = 'v1.5.0';
 
 export const ATLAS_RELEASES: AtlasReleaseEntry[] = [
+  {
+    version: 'v1.5.0',
+    date: '2026-12-01',
+    title: '宣纸战报扫码二维码 · 全局快捷键与新手导览 · 疆域全量 TopoJSON 瘦身 (-62.4%)',
+    badge: '最新正式版',
+    highlights: [
+      '宣纸朱印战报长图新增零依赖「扫码直达三维沙盘现场」二维码（ISO/IEC 18004 标准自研编码器）：解决长深链截断无法手输痛点，长按或手机扫码即可免安装直达同一幕战役或历史事件。',
+      '15 期州府历史疆域数据全面升级为共享弧段无损 TopoJSON（0.0001° 精度零损失）：疆域数据总体积由 2,812 KB 压降至 1,058 KB（直降 62.4%，单期均小于 100 KB），同时「擦写工坊」新增本地 TopoJSON 直接导入支持。',
+      '新增桌面端全局键盘快捷键（Space 播放/暂停推演、←/→ 切站或切幕、3 切换 3D 地形、/ 聚焦目录搜索、Esc 退出当前模式）与新访客 3 秒名场面快捷引导条。',
+      '独立服务器迁云就绪增强：抽离 NEXT_PUBLIC_SITE_URL 环境变量贯通 Docker 构建与 SEO 元数据，并升级 1280×640 高清 OpenGraph / Twitter 大图卡片。',
+    ],
+  },
   {
     version: 'v1.4.4',
     date: '2026-12-01',
     title: '3D 原地俯仰防瞬移 · 笔记本响应式零遮挡 · 双创作工坊一致性修复',
-    badge: '最新正式版',
+    badge: '历史版本',
     highlights: [
       '修复点击「3D山川」与切换「省电/均衡/极致」导致地图镜头瞬移回旧事件的 Bug，以及通过 URL 战役深链首次打开时被默认开篇镜头覆盖的 Bug：冷启动战役深链精准框选目标战场，推演与漫游中开闭 3D 原地平滑俯仰不再丢视野。',
       '修复 1024px–1440px 笔记本视口（如 1080p@150%、2.5K@200%）顶栏左右胶囊挤压重叠、以及战役/全史/人物底坞遮挡右下角缩放罗盘与右侧面板的响应式布局问题。',

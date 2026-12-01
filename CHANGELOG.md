@@ -4,6 +4,23 @@
 
 ---
 
+## [v1.5.0] — 2026-12-01 · 战报海报扫码直达二维码、全局快捷键与首次导览、15 期疆域无损 TopoJSON 瘦身 (-62.4%)
+
+### ✨ 体验增强与架构升级 (UX & Architecture Optimization)
+- **📱 宣纸战报分享卡内嵌零依赖「扫码直达二维码」(`src/lib/qrCode.ts`, `src/lib/mapCapture.ts`)**：
+  - 内置纯 TypeScript 实现的 ISO/IEC 18004 标准 QR Code 矩阵编码器（支持 UTF-8 Byte 模式、Reed-Solomon 纠错与 8 种掩模惩罚优选，零第三方运行时依赖）；
+  - 在 `1200×720` 宣纸/玄墨分享长图右下角生成高对比扫码直达卡，长按或相机扫码即可直达同一幕战役、人物足迹或事件现场。
+- **📦 15 期高精度疆域全量升级为无损共享弧段 `TopoJSON` (`data/territories/*.json`, `territoryData.ts`, `build-territories.mjs`)**：
+  - 基于统一 `0.0001°` 整数变换网格与共享边界弧段去重，15 期疆域切片体积由 **`2,812.2 KB` 压降至 `1,057.6 KB`（缩减 62.4%，单期全部 `< 100 KB`）**，且保持 100% 原始 4 位小数 WGS-84 布尔求差精度；
+  - `/dev/territory-painter` 擦写工坊同步支持直接导入 `.topojson` 与 `.geojson` 双格式版图文件。
+- **⌨️ 桌面端全局键盘快捷键与新访客首次体验导览条 (`AtlasWorkspace.tsx`, `WelcomeGuideBanner.tsx`, `EventDirectoryPanel.tsx`)**：
+  - 支持 `Space`（播放/暂停全史或战役推演）、`← / →`（切换上/下一站事件、战役幕次或人物足迹）、`3`（切换 3D 山川）、`/`（展开目录并聚焦搜索框）、`Esc`（退出当前推演或沉浸模式）；
+  - 新增仅首次无深链访问展示的轻量引导条，支持一键直入「靖难动态箭矢」「鄱阳湖 3D 火攻」或「全史自动运镜」。
+- **🌐 `NEXT_PUBLIC_SITE_URL` 动态域名解耦与 `1280×640` 社交卡片升级 (`site.ts`, `layout.tsx`, `deploy/`)**：
+  - 统一通过 `NEXT_PUBLIC_SITE_URL` 驱动站点基准域名与 Docker 独立构建参数，升级 `public/docs/og-cover-1280x640.png` 高清社交分享预览图。
+
+---
+
 ## [v1.4.4] — 2026-12-01 · 3D 镜头原地俯仰防瞬移、主流笔记本响应式零遮挡与双工坊一致性修复
 
 ### 🐛 问题修复与体验打磨 (Bug Fixes & UX Polish)
