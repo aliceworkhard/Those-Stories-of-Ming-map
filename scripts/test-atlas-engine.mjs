@@ -171,13 +171,25 @@ for (let v = 1; v <= 7; v++) {
     `Volume ${v} should have >= 10 event-chapter links`
   );
 }
-console.log('  [PASS] 3. All 7 volumes (第壹部~第柒部) covered across 106+ 5D events');
-
-// 4. Multi-Phase Campaigns & Sequential Route Order
+const mappedChapters = new Set(allEvents.flatMap((ev) => ev.bookLens.chapterIds));
 const cmpFiles = fs
   .readdirSync(path.join(ROOT, 'data/campaigns'))
   .filter((f) => f.endsWith('.json'))
   .sort();
+for (const cf of cmpFiles) {
+  const c = readJson(`data/campaigns/${cf}`);
+  for (const chId of c.chapterIds) mappedChapters.add(chId);
+}
+assert.equal(
+  mappedChapters.size,
+  tocList.length,
+  `Expected 100% TOC coverage (${tocList.length}/${tocList.length}), got ${mappedChapters.size}`
+);
+console.log(
+  `  [PASS] 3. All 7 volumes & 100% (${mappedChapters.size}/${tocList.length}) chapters covered across ${allEvents.length} 5D events`
+);
+
+// 4. Multi-Phase Campaigns & Sequential Route Order
 assert.ok(cmpFiles.length >= 12, 'Expected >= 12 campaigns');
 let phaseCount = 0;
 let routeCount = 0;

@@ -91,7 +91,7 @@ function BookTocModalInner() {
               </span>
             </h2>
             <p className="text-[11px] opacity-75 mt-0.5">
-              {BOOK_TOC.meta.copyrightNotice}（高亮章节支持一键飞跃至三维地图现场）
+              {BOOK_TOC.meta.copyrightNotice}（全书 157 章已实现 100% 时空锚点覆盖，任选一章即可飞跃三维现场）
             </p>
           </div>
           <button

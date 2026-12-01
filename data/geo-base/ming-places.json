@@ -970,5 +970,14 @@
     "type": "pass",
     "coordinates": [106.82, 28.14],
     "strategicNote": "大娄山脉主峰咽喉，万峰插天中通一线；1600年平播之战名将刘綎奇兵攀越九盘山夹击攻破此关，打开海龙囤北大门。"
+  },
+  {
+    "id": "place-jiaxing",
+    "ancientName": "嘉兴府（平湖沈庄）",
+    "aliases": ["浙西抗倭前线", "乍浦海防"],
+    "modernName": "浙江嘉兴平湖",
+    "type": "battlefield",
+    "coordinates": [121.015, 30.678],
+    "strategicNote": "嘉靖三十五年（1556）浙直总督胡宗宪采纳幕僚徐渭离间奇谋，会同俞大猷、卢镗围攻沈庄全歼徐海、陈东数万倭寇主力之地。"
   }
 ]

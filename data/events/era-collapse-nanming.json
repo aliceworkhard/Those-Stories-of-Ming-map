@@ -599,7 +599,7 @@
     "id": "evt-1643-beijing-great-plague",
     "title": "崇祯十六年京师大鼠疫：“疙瘩病”席卷九门，压垮北京城防的隐形黑手",
     "tier": "micro",
-    "category": "disaster",
+    "category": "institution",
     "time": {
       "year": 1643,
       "month": 8,
@@ -668,5 +668,47 @@
       "mingyuePerspective": "“八十日带发效忠，表太祖十七朝人物；十万人同心死义，留大明三百年纲常”——这副泣血挽联，是普通中国老百姓留给大明王朝最悲壮、最高贵的墓志铭。",
       "historicalNote": "清廷攻陷江阴所耗兵力与时间竟远超攻取北京与南京两京总和。"
     }
+  },
+  {
+    "id": "evt-1627-huangtaiji-ningjin-wentiren",
+    "title": "皇太极宁锦受挫改谋破关，与温体仁“孤臣”上位：崇祯朝五十相内耗开端",
+    "tier": "macro",
+    "category": "politics",
+    "time": {
+      "year": 1628,
+      "month": 11,
+      "display": "天启七年五月宁锦大捷—崇祯元年（1628年）十一月钱谦益枚卜案",
+      "reignTitle": "崇祯元年"
+    },
+    "location": {
+      "placeId": "place-jinzhou",
+      "ancientName": "辽西锦州宁远防线 · 北京紫禁城平台召对",
+      "modernName": "辽宁锦州 · 北京",
+      "coordinates": [121.127, 41.095]
+    },
+    "camera": {
+      "center": [119.2, 40.55],
+      "zoom": 6.4,
+      "pitch": 38,
+      "bearing": 0
+    },
+    "summary": "努尔哈赤饮恨病逝后，极具战略头脑的第八子皇太极夺位继任大汗。天启七年五月皇太极亲统八旗猛攻锦州与宁远，再遭总兵赵率教与巡抚袁崇焕红夷重炮痛击（“宁锦大捷”），由此彻底醒悟关宁防线不可力敌，秘密改用重用汉官范文程、收服蒙古绕道喜峰口奇袭北京的破局毒计！与此同时，刚铲除魏忠贤的少年崇祯帝急于选拔内阁辅臣（“枚卜”），落选的礼部尚书温体仁精准抓住东林清流魁首钱谦益门生“一朝平步上青天”科场舞弊旧案，在平台召对中以“臣孤立无党，故受满朝东林排挤”一句话彻底俘获生性多疑的崇祯帝！温体仁自此把持内阁八年不办一事、专攻异己，拉开了崇祯十七年撤换五十位内阁大学士的自我毁灭旋涡！",
+    "actors": ["皇太极", "袁崇焕", "赵率教", "温体仁", "朱由检", "钱谦益"],
+    "why": {
+      "geoFactor": "锦州与宁远互为犄角锁死辽西走廊正面通道，直接迫使皇太极将战略目光转向防务薄弱的朵颜三卫蓟镇长城缺口（为次年己巳之变埋下伏笔）。",
+      "systemFactor": "当关外强敌皇太极在重用汉臣降将团结一切力量时，关内勤政却刚愎多疑的崇祯帝却被伪装清廉孤臣的阴谋家温体仁蒙蔽，把朝廷最后一点纠错互信机制消耗殆尽！",
+      "prevEventIds": ["evt-1626-ningyuan-victory", "evt-1627-chongzhen-falls-wei"],
+      "nextEventIds": ["evt-1629-jisi-yuanchonghuan", "evt-1633-kongyoude-defection"]
+    },
+    "bookLens": {
+      "chapterIds": [
+        "v7-zhu-youxiao-ch01",
+        "v7-zhu-youjian-ch09",
+        "v7-zhu-youjian-ch10"
+      ],
+      "mingyuePerspective": "《皇太极》《阴谋》与《斗争技术》形成了残酷的镜像对比：沈阳城里的皇太极比努尔哈赤可怕十倍，而紫禁城里的温体仁在平台召对上孤身舌战满朝东林大佬完胜——可惜温首辅这份登峰造极的斗争技术，半点没用来对付皇太极和流寇，全用在了搞死自己人上。",
+      "historicalNote": "钱谦益因科场关节案被削籍回常熟，十七年后于南京弘光朝覆灭时率众迎降清军，留下一段“水太冷”的历史讥讽。"
+    },
+    "campaignId": "cmp-1626-ningyuan-guangning"
   }
 ]
