@@ -1,6 +1,6 @@
 # 《明朝那些事儿》三维历史地图与战役推演系统 · 明途舆图纪 (Those Stories of Ming 3D Historical Atlas)
 
-> **《明朝那些事儿》配套开源三维交互式历史地图（1344–1662）**：读当年明月《明朝那些事儿》，在三维山川地形上直观纵览大明三百年政权疆域擦写演变、17 场史诗战役行军路线动态箭矢、决战微观战术子沙盘、18 位风云人物一生足迹、古今地名穿透对照、「明月说书」语音导览与「为啥会这样？」深层历史因果图谱。  
+> **《明朝那些事儿》配套开源三维交互式历史地图（1344–1662）**：读当年明月《明朝那些事儿》，在三维山川地形上直观纵览大明三百年政权疆域擦写演变、跨朝代双屏卷帘时空对比、17 场史诗战役行军路线动态箭矢、决战微观战术子沙盘、18 位风云人物一生足迹、古今地名穿透对照、「明月说书」语音导览与「为啥会这样？」深层历史因果图谱。  
 > *An open-source 3D WebGL interactive historical atlas, multi-phase battle replay engine, micro-tactical battlefield sandtable, and polygon-clipping GIS studio inspired by Dangnian Mingyue's **Those Stories of Ming (《明朝那些事儿》)**.*
 
 [![GitHub Stars](https://img.shields.io/github/stars/aliceworkhard/Those-Stories-of-Ming-map?style=social)](https://github.com/aliceworkhard/Those-Stories-of-Ming-map/stargazers)
@@ -26,6 +26,7 @@
 
 | 场景类别 | 经典名场面 / 功能入口 | 一键直达体验 |
 | :--- | :--- | :--- |
+| ⚖️ **时空卷帘** | **1415 永乐极盛 vs 1642 崇祯崩盘**（拖动古典铜尺同屏对比极盛版图与明末灾荒沦陷） | [<kbd>▶ 开启双屏卷帘</kbd>](https://those-stories-of-ming-map.vercel.app/?year=1415&compare=1642) |
 | ⚔️ **水战逆转** | **1363 · 鄱阳湖决死水战**（康郎山火攻连环船 + 湖口锁江微观阵势） | [<kbd>▶ 直达第 4 幕</kbd>](https://those-stories-of-ming-map.vercel.app/?campaign=cmp-1363-poyang&phase=4) |
 | ⚔️ **万里北伐** | **1367 · 徐达常遇春大北伐**（先山东、再河南、后大都为何百战百胜？） | [<kbd>▶ 直达第 2 幕</kbd>](https://those-stories-of-ming-map.vercel.app/?campaign=cmp-1367-northern-expedition&phase=2) |
 | ⚔️ **孤注奇袭** | **1399 · 靖难之役奇袭大宁**（裹挟朵颜三卫，埋下 47 年后土木堡伏笔） | [<kbd>▶ 直达第 2 幕</kbd>](https://those-stories-of-ming-map.vercel.app/?campaign=cmp-1399-jingnan&phase=2) |
@@ -54,7 +55,10 @@
 
 ---
 
-## 九大核心能力 (Key Features · `v1.7.0`)
+## 十大核心能力 (Key Features · `v1.8.0`)
+
+### 0. 跨朝代「双屏卷帘时空对比（Swipe Compare）」模式
+- **⚖️ 同屏双 WebGL 舆图零延迟联动**：开启顶栏「时空卷帘」（或按 `C` 键），按住中央古典鎏金铜尺左右拖动，即可在同一山川视野下直观对比任意两期版图（如 `1415 永乐奴儿干至交趾极盛` vs `1642 崇祯关外沦陷与中原旱蝗崩盘`），支持一键叠加小冰期灾荒/九边/藩王专题图层，并支持导出带鎏金分割线的双屏对照宣纸海报。
 
 ### 1. 十七大史诗战役分幕推演（74 幕 · 152 条有序箭矢）与「微观战术子沙盘」
 - **⚔️ 完整 17 套多幕动态战役推演包**：路线与终点矛头稳固静止，支持 **「动态箭矢（`① → ② → ③` 顺序沿线推进） / 静态箭矢」** 一键切换、路线悬停聚光、单路点击聚焦及决胜幕**纯局部差分胜利方版图涂抹**：

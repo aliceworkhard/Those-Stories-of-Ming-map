@@ -61,6 +61,7 @@ const EMPTY_FC: GeoJSON.FeatureCollection = {
   type: 'FeatureCollection',
   features: [],
 };
+const EMPTY_STRING_SET = new Set<string>();
 
 function getRouteGrowDurationMs(routeCount: number): number {
   if (routeCount <= 1) return 2200;
@@ -272,6 +273,7 @@ function MingMapCanvasInner() {
   const activeCharacterStopIndex = useAtlasStore(
     (s) => s.activeCharacterStopIndex
   );
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const theme = useAtlasStore((s) => s.theme);
   const perfMode = useAtlasStore((s) => s.perfMode);
   const is3D = useAtlasStore((s) => s.is3D);
@@ -485,21 +487,24 @@ function MingMapCanvasInner() {
       z >= 6.6 ? 'close' : z >= 5.6 ? 'mid' : 'far';
 
     updateEventsOnMap(map, {
-      selectedEventId: st.selectedEventId,
+      selectedEventId: st.isCompareMode ? null : st.selectedEventId,
       currentYear: st.currentYear,
       zoomBucket: curBucket,
       macroVis: st.layers.macroEvents,
       allMicroVis: st.layers.showAllMicroEvents,
       inCampaign: Boolean(st.activeCampaignId),
       inOdyssey: Boolean(st.activeCharacterId),
-      causalIds: causalLinkedSetRef.current,
+      causalIds: st.isCompareMode ? EMPTY_STRING_SET : causalLinkedSetRef.current,
     });
   };
 
   const syncCausalArcsLayer = (map: maplibregl.Map) => {
     const st = useAtlasStore.getState();
     const visible =
-      st.layers.causalArcs && !st.activeCampaignId && !st.activeCharacterId;
+      st.layers.causalArcs &&
+      !st.activeCampaignId &&
+      !st.activeCharacterId &&
+      !st.isCompareMode;
     const nextKey = visible && st.selectedEventId ? st.selectedEventId : '__off__';
     if (lastCausalKeyRef.current === nextKey) return;
     lastCausalKeyRef.current = nextKey;
@@ -693,6 +698,10 @@ function MingMapCanvasInner() {
         return;
       }
 
+      if (st.isCompareMode) {
+        return;
+      }
+
       if (map.getLayer('ming-events-symbol')) {
         const hits = map.queryRenderedFeatures(e.point, {
           layers: ['ming-events-symbol'],
@@ -759,6 +768,10 @@ function MingMapCanvasInner() {
 
       // Normal Mode: batch event medallion & territory hover in ONE queryRenderedFeatures call!
       const queryLayers: string[] = [];
+      if (st.isCompareMode) {
+        return;
+      }
+
       if (map.getLayer('ming-events-symbol')) {
         queryLayers.push('ming-events-symbol');
       }
@@ -1310,6 +1323,7 @@ function MingMapCanvasInner() {
     layers.showAllMicroEvents,
     activeCampaignId,
     activeCharacterId,
+    isCompareMode,
     causalLinkedSet,
   ]);
 
@@ -1319,7 +1333,13 @@ function MingMapCanvasInner() {
     if (!map || !styleReadyRef.current) return;
     syncCausalArcsLayer(map);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedEventId, layers.causalArcs, activeCampaignId, activeCharacterId]);
+  }, [
+    selectedEventId,
+    layers.causalArcs,
+    activeCampaignId,
+    activeCharacterId,
+    isCompareMode,
+  ]);
 
   // 4e. Character Odyssey ONLY
   useEffect(() => {

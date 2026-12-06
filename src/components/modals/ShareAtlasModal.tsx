@@ -17,6 +17,7 @@ import {
   CAMPAIGN_MAP,
   CHARACTER_MAP,
   EVENT_MAP,
+  getSnapshotMetaForYear,
 } from '@/lib/atlasData';
 import {
   captureMapSnapshotDataUrl,
@@ -34,6 +35,8 @@ function ShareAtlasModalInner() {
   const setShareModalOpen = useAtlasStore((s) => s.setShareModalOpen);
 
   const currentYear = useAtlasStore((s) => s.currentYear);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
+  const compareYear = useAtlasStore((s) => s.compareYear);
   const selectedEventId = useAtlasStore((s) => s.selectedEventId);
   const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
   const activePhaseIndex = useAtlasStore((s) => s.activePhaseIndex);
@@ -53,6 +56,8 @@ function ShareAtlasModalInner() {
     () =>
       buildAtlasShareUrl({
         currentYear,
+        isCompareMode,
+        compareYear,
         selectedEventId,
         activeCampaignId,
         activePhaseIndex,
@@ -64,6 +69,8 @@ function ShareAtlasModalInner() {
       }),
     [
       currentYear,
+      isCompareMode,
+      compareYear,
       selectedEventId,
       activeCampaignId,
       activePhaseIndex,
@@ -106,6 +113,21 @@ function ShareAtlasModalInner() {
       };
     }
 
+    if (isCompareMode) {
+      const leftMeta = getSnapshotMetaForYear(currentYear);
+      const rightMeta = getSnapshotMetaForYear(compareYear);
+      return {
+        sealText: '对照',
+        eraBadge: `${currentYear}年 ⇄ ${compareYear}年 · 双屏时空卷帘对比`,
+        title: `${currentYear}年 vs ${compareYear}年 · 大明山河版图兴衰对照`,
+        locationLine: `左卷：${leftMeta.year}年 ｜ 右卷：${rightMeta.year}年`,
+        summary: `【左卷 · ${leftMeta.year}】${leftMeta.eraNote}`,
+        whyInsight: `【右卷 · ${rightMeta.year}】${rightMeta.eraNote}`,
+        shareUrl,
+        theme,
+      };
+    }
+
     const evt =
       (selectedEventId ? EVENT_MAP[selectedEventId] : null) ?? ALL_EVENTS[0];
     return {
@@ -123,6 +145,9 @@ function ShareAtlasModalInner() {
     activePhaseIndex,
     activeCharacterId,
     activeCharacterStopIndex,
+    compareYear,
+    currentYear,
+    isCompareMode,
     selectedEventId,
     shareUrl,
     theme,
@@ -181,6 +206,8 @@ function ShareAtlasModalInner() {
       ? `${activeCampaignId}-p${activePhaseIndex + 1}`
       : activeCharacterId
       ? `${activeCharacterId}-s${activeCharacterStopIndex + 1}`
+      : isCompareMode
+      ? `compare-${currentYear}-vs-${compareYear}`
       : selectedEventId ?? String(currentYear);
     const a = document.createElement('a');
     a.href = posterDataUrl;

@@ -34,6 +34,7 @@ function TerritoryLegendCardInner() {
   const isStoryTourPlaying = useAtlasStore((s) => s.isStoryTourPlaying);
   const hasTourSession = useAtlasStore((s) => s.storyTourProgress > 0);
   const isImmersionMode = useAtlasStore((s) => s.isImmersionMode);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const theme = useAtlasStore((s) => s.theme);
 
   const isDark = theme === 'xuanmo';
@@ -144,6 +145,8 @@ function TerritoryLegendCardInner() {
           ? 'left-2.5 sm:left-[286px] xl:left-[300px]'
           : 'left-2.5 sm:left-3'
       } max-w-[270px] sm:max-w-[330px] xl:max-w-[365px]`;
+
+  if (isCompareMode) return null;
 
   return (
     <aside

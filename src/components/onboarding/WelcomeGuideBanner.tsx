@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Flame, Sparkles, Swords, Video, X } from 'lucide-react';
+import { Columns2, Flame, Sparkles, Swords, Video, X } from 'lucide-react';
 import { useAtlasStore } from '@/store/useAtlasStore';
 
 const WELCOME_DISMISSED_KEY = 'ming_atlas_welcome_v1';
@@ -12,6 +12,7 @@ function WelcomeGuideBannerInner() {
   const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
   const activeCharacterId = useAtlasStore((s) => s.activeCharacterId);
   const isStoryTourPlaying = useAtlasStore((s) => s.isStoryTourPlaying);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const isImmersionMode = useAtlasStore((s) => s.isImmersionMode);
   const theme = useAtlasStore((s) => s.theme);
   const perfMode = useAtlasStore((s) => s.perfMode);
@@ -19,6 +20,7 @@ function WelcomeGuideBannerInner() {
   const toggle3D = useAtlasStore((s) => s.toggle3D);
   const startCampaign = useAtlasStore((s) => s.startCampaign);
   const startStoryTour = useAtlasStore((s) => s.startStoryTour);
+  const startCompareMode = useAtlasStore((s) => s.startCompareMode);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -27,6 +29,7 @@ function WelcomeGuideBannerInner() {
     if (
       params.has('campaign') ||
       params.has('character') ||
+      params.has('compare') ||
       params.has('event')
     ) {
       return;
@@ -54,11 +57,20 @@ function WelcomeGuideBannerInner() {
   useEffect(() => {
     if (
       visible &&
-      (activeCampaignId || activeCharacterId || isStoryTourPlaying)
+      (activeCampaignId ||
+        activeCharacterId ||
+        isStoryTourPlaying ||
+        isCompareMode)
     ) {
       dismiss();
     }
-  }, [visible, activeCampaignId, activeCharacterId, isStoryTourPlaying]);
+  }, [
+    visible,
+    activeCampaignId,
+    activeCharacterId,
+    isStoryTourPlaying,
+    isCompareMode,
+  ]);
 
   if (!visible || isImmersionMode) return null;
 
@@ -102,6 +114,18 @@ function WelcomeGuideBannerInner() {
       >
         <Flame className="w-3 h-3" />
         <span>鄱阳湖3D火攻</span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          dismiss();
+          startCompareMode(1415, 1642);
+        }}
+        className="px-2 py-1 rounded-lg border border-current/20 hover:bg-current/10 font-serif font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer transition"
+      >
+        <Columns2 className="w-3 h-3 text-[#9E2318] dark:text-amber-400" />
+        <span>永乐vs崇祯卷帘</span>
       </button>
 
       <button

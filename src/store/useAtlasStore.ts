@@ -117,6 +117,10 @@ interface AtlasState {
   activeCharacterId: string | null;
   activeCharacterStopIndex: number;
 
+  // Cross-Era Split-Screen Swipe Compare ("双屏卷帘时空对比模式")
+  isCompareMode: boolean;
+  compareYear: number;
+
   isTocModalOpen: boolean;
   isShareModalOpen: boolean;
   isReleaseModalOpen: boolean;
@@ -171,6 +175,16 @@ interface AtlasState {
   startCharacterOdyssey: (characterId: string, stopIndex?: number) => void;
   setCharacterStop: (stopIndex: number) => void;
   exitCharacterOdyssey: () => void;
+
+  // Cross-Era Swipe Compare Actions
+  startCompareMode: (
+    leftYear?: number,
+    rightYear?: number,
+    camera?: CameraPose
+  ) => void;
+  exitCompareMode: () => void;
+  setCompareYear: (year: number) => void;
+  swapCompareYears: () => void;
 
   setTocModalOpen: (open: boolean) => void;
   setShareModalOpen: (open: boolean) => void;
@@ -228,6 +242,9 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
 
   activeCharacterId: null,
   activeCharacterStopIndex: 0,
+
+  isCompareMode: false,
+  compareYear: 1642,
 
   isTocModalOpen: false,
   isShareModalOpen: false,
@@ -306,6 +323,25 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
               center: stop.coordinates,
               zoom: 5.8,
               pitch: s.is3D && s.perfMode !== 'eco' ? 38 : 0,
+              bearing: 0,
+            },
+            seq: (s.cameraCommand?.seq ?? 0) + 1,
+          },
+        }));
+      } else if (urlState.compareYear !== undefined) {
+        const leftYr = urlState.year ?? 1415;
+        set((s) => ({
+          isCompareMode: true,
+          currentYear: leftYr,
+          compareYear: urlState.compareYear!,
+          skipNextEraWipe: true,
+          isDirectoryOpen: false,
+          isDrawerOpen: false,
+          cameraCommand: {
+            pose: {
+              center: [113.8, 36.2],
+              zoom: 4.15,
+              pitch: s.is3D && s.perfMode !== 'eco' ? 34 : 0,
               bearing: 0,
             },
             seq: (s.cameraCommand?.seq ?? 0) + 1,
@@ -443,6 +479,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
     set({
       activeCampaignId: null,
       activeCharacterId: null,
+      isCompareMode: false,
       isCampaignPlaying: false,
       isStoryTourPlaying: false,
       storyTourProgress: 0,
@@ -583,6 +620,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
     set({
       activeCampaignId: null,
       activeCharacterId: null,
+      isCompareMode: false,
       isCampaignPlaying: false,
       isStoryTourPlaying: true,
       isDirectoryOpen: mobile ? false : state.isDirectoryOpen,
@@ -631,6 +669,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       isStoryTourPlaying: false,
       storyTourProgress: 0,
       activeCharacterId: null,
+      isCompareMode: false,
       activeCampaignId: campaignId,
       activePhaseIndex: safeIdx,
       isCampaignPlaying: true,
@@ -746,6 +785,7 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       isCampaignPlaying: false,
       isStoryTourPlaying: false,
       storyTourProgress: 0,
+      isCompareMode: false,
       activeCharacterId: characterId,
       activeCharacterStopIndex: safeIdx,
       isDirectoryOpen: mobile ? false : state.isDirectoryOpen,
@@ -798,6 +838,86 @@ export const useAtlasStore = create<AtlasState>((set, get) => ({
       activeCharacterId: null,
       activeCharacterStopIndex: 0,
     }),
+
+  startCompareMode: (leftYear, rightYear, camera) => {
+    stopAtlasNarration();
+    const clampYr = (yr: number) =>
+      Math.max(
+        SITE_CONFIG.timeline.minYear,
+        Math.min(SITE_CONFIG.timeline.extendedMaxYear, Math.round(yr))
+      );
+
+    set((state) => {
+      const defaultLeft =
+        state.currentYear === SITE_CONFIG.timeline.defaultYear
+          ? 1415
+          : state.currentYear;
+      const nextLeft = clampYr(leftYear ?? defaultLeft);
+      const fallbackRight = nextLeft >= 1600 ? 1415 : 1642;
+      const nextRight = clampYr(rightYear ?? fallbackRight);
+      const targetPose: CameraPose = camera ?? {
+        center: [113.8, 36.2],
+        zoom: 4.15,
+        pitch: state.is3D && state.perfMode !== 'eco' ? 34 : 0,
+        bearing: 0,
+      };
+      return {
+        isCompareMode: true,
+        currentYear: nextLeft,
+        compareYear: nextRight,
+        skipNextEraWipe: true,
+        activeCampaignId: null,
+        isCampaignPlaying: false,
+        isStoryTourPlaying: false,
+        storyTourProgress: 0,
+        activeCharacterId: null,
+        activeWipeCaption: null,
+        isDirectoryOpen: false,
+        isDrawerOpen: false,
+        cameraCommand: {
+          pose: {
+            ...targetPose,
+            pitch:
+              state.is3D && state.perfMode !== 'eco'
+                ? targetPose.pitch ?? 34
+                : 0,
+            bearing: 0,
+          },
+          seq: (state.cameraCommand?.seq ?? 0) + 1,
+        },
+      };
+    });
+    persistSnapshot(get());
+  },
+
+  exitCompareMode: () =>
+    set((state) => {
+      const mobile = isMobileViewport();
+      const narrow = isNarrowViewport();
+      return {
+        isCompareMode: false,
+        skipNextEraWipe: true,
+        isDirectoryOpen: state.isImmersionMode ? false : !narrow,
+        isDrawerOpen: state.isImmersionMode ? false : !mobile,
+      };
+    }),
+
+  setCompareYear: (year) => {
+    const clamped = Math.max(
+      SITE_CONFIG.timeline.minYear,
+      Math.min(SITE_CONFIG.timeline.extendedMaxYear, Math.round(year))
+    );
+    set({ compareYear: clamped });
+  },
+
+  swapCompareYears: () => {
+    set((state) => ({
+      currentYear: state.compareYear,
+      compareYear: state.currentYear,
+      skipNextEraWipe: true,
+    }));
+    persistSnapshot(get());
+  },
 
   setTocModalOpen: (open) => set({ isTocModalOpen: open }),
   setShareModalOpen: (open) => set({ isShareModalOpen: open }),

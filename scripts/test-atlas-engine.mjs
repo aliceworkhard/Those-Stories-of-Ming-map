@@ -219,4 +219,17 @@ assert.ok(
 );
 console.log('  [PASS] 5. Character Odysseys, Institutional layers & Painter GIS land-mask verified');
 
-console.log('\nAll Ming Story Atlas v1.0 regression tests PASSED!');
+// 6. Swipe Compare Mode Component & Deep-Link Wiring Sanity Check
+assert.ok(
+  fs.existsSync(path.join(ROOT, 'src/components/compare/CompareSwipeOverlay.tsx')),
+  'Missing CompareSwipeOverlay.tsx'
+);
+const urlStateSrc = fs.readFileSync(path.join(ROOT, 'src/lib/urlState.ts'), 'utf8');
+assert.ok(
+  urlStateSrc.includes("params.get('compare')") &&
+    urlStateSrc.includes("params.set('compare'"),
+  'urlState.ts must parse and serialize ?compare=YYYY'
+);
+console.log('  [PASS] 6. Cross-era Swipe Compare overlay & ?compare= deep-link verified');
+
+console.log('\nAll Ming Story Atlas v1.8.0 regression tests PASSED!');

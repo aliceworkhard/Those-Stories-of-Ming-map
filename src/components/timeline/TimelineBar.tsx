@@ -46,6 +46,7 @@ function TimelineBarInner() {
   const currentYear = useAtlasStore((s) => s.currentYear);
   const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
   const activeCharacterId = useAtlasStore((s) => s.activeCharacterId);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const isStoryTourPlaying = useAtlasStore((s) => s.isStoryTourPlaying);
   const hasTourSession = useAtlasStore((s) => s.storyTourProgress > 0);
   const startStoryTour = useAtlasStore((s) => s.startStoryTour);
@@ -79,6 +80,8 @@ function TimelineBarInner() {
     hasTourSession;
 
   const clampedSliderYear = Math.max(MIN_YEAR, Math.min(MAX_YEAR, currentYear));
+
+  if (isCompareMode) return null;
 
   return (
     <footer

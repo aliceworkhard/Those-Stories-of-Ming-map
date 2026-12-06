@@ -6,6 +6,7 @@ import {
   BookOpen,
   Brush,
   ChevronDown,
+  Columns2,
   Compass,
   Eye,
   EyeOff,
@@ -97,6 +98,9 @@ function TopAtlasBarInner() {
   const exitCampaign = useAtlasStore((s) => s.exitCampaign);
   const startCharacterOdyssey = useAtlasStore((s) => s.startCharacterOdyssey);
   const exitCharacterOdyssey = useAtlasStore((s) => s.exitCharacterOdyssey);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
+  const startCompareMode = useAtlasStore((s) => s.startCompareMode);
+  const exitCompareMode = useAtlasStore((s) => s.exitCompareMode);
   const setTocModalOpen = useAtlasStore((s) => s.setTocModalOpen);
   const setShareModalOpen = useAtlasStore((s) => s.setShareModalOpen);
   const setReleaseModalOpen = useAtlasStore((s) => s.setReleaseModalOpen);
@@ -342,6 +346,33 @@ function TopAtlasBarInner() {
                   </button>
                 )}
               </div>
+
+              {/* 2c. Cross-Era Split-Screen Swipe Compare ("时空卷帘") */}
+              <button
+                type="button"
+                onClick={() => {
+                  closeAllMenus();
+                  if (isCompareMode) exitCompareMode();
+                  else startCompareMode();
+                }}
+                className={`px-2.5 py-1.5 rounded-lg border text-xs font-serif font-bold flex items-center gap-1 shrink-0 transition cursor-pointer ${
+                  isCompareMode
+                    ? 'border-amber-300 bg-amber-700 hover:bg-amber-800 text-amber-50 shadow-xs'
+                    : isDark
+                    ? 'border-amber-400/30 bg-slate-900 hover:bg-slate-800 text-amber-200'
+                    : 'border-amber-900/25 bg-amber-950/6 hover:bg-amber-950/12 text-stone-800'
+                }`}
+                title="开启/退出双屏时空卷帘对比模式（快捷键 C）：同屏拖动铜尺对比任意两期版图与专题图层"
+              >
+                <Columns2
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    isCompareMode
+                      ? 'text-amber-100'
+                      : 'text-[#B83B2A] dark:text-amber-400'
+                  }`}
+                />
+                <span>{isCompareMode ? '退出卷帘' : '时空卷帘'}</span>
+              </button>
 
               {/* 3. Book 157-Chapter TOC */}
               <button
@@ -724,6 +755,30 @@ function TopAtlasBarInner() {
               {activeCharacter ? `${activeCharacter.name}足迹` : '人物足迹'}
             </span>
             <ChevronDown className="w-3 h-3 opacity-75" />
+          </button>
+
+          {/* 5b. Cross-Era Split-Screen Swipe Compare (Mobile/Tablet) */}
+          <button
+            type="button"
+            onClick={() => {
+              closeAllMenus();
+              if (isCompareMode) exitCompareMode();
+              else startCompareMode();
+            }}
+            className={`px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold flex items-center gap-1 shrink-0 shadow-sm transition cursor-pointer ${
+              isCompareMode
+                ? 'bg-amber-700 text-amber-50 border-amber-300'
+                : panelClass
+            }`}
+          >
+            <Columns2
+              className={`w-3.5 h-3.5 ${
+                isCompareMode
+                  ? 'text-amber-100'
+                  : 'text-[#B83B2A] dark:text-amber-400'
+              }`}
+            />
+            <span>{isCompareMode ? '退出卷帘' : '时空卷帘'}</span>
           </button>
 
           {/* 6. Book 157-Chapter TOC */}

@@ -64,6 +64,7 @@ function EventDetailDrawerInner() {
   const exitCampaign = useAtlasStore((s) => s.exitCampaign);
   const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
   const activeCharacterId = useAtlasStore((s) => s.activeCharacterId);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const is3D = useAtlasStore((s) => s.is3D);
   const perfMode = useAtlasStore((s) => s.perfMode);
   const toggle3D = useAtlasStore((s) => s.toggle3D);
@@ -93,8 +94,8 @@ function EventDetailDrawerInner() {
     };
   }, [selectedEventId]);
 
-  // Keep war-room unobstructed while battle campaign player is open
-  if (activeCampaignId) return null;
+  // Keep war-room / split-screen unobstructed while battle campaign or swipe compare is open
+  if (activeCampaignId || isCompareMode) return null;
 
   const isDark = theme === 'xuanmo';
   const isTourHudOpen = isStoryTourPlaying || hasTourSession;

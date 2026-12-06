@@ -54,6 +54,7 @@ function EventDirectoryPanelInner() {
 
   const selectedEventId = useAtlasStore((s) => s.selectedEventId);
   const activeCampaignId = useAtlasStore((s) => s.activeCampaignId);
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const isStoryTourPlaying = useAtlasStore((s) => s.isStoryTourPlaying);
   const hasTourSession = useAtlasStore((s) => s.storyTourProgress > 0);
   const isDirectoryOpen = useAtlasStore((s) => s.isDirectoryOpen);
@@ -90,8 +91,8 @@ function EventDirectoryPanelInner() {
     }
   }, [selectedEventId, isDirectoryOpen]);
 
-  // Hide directory panel during full-screen battle campaign replay to keep war-room open
-  if (activeCampaignId) return null;
+  // Hide directory panel during full-screen battle campaign replay or swipe compare mode
+  if (activeCampaignId || isCompareMode) return null;
 
   if (!isDirectoryOpen) {
     return (

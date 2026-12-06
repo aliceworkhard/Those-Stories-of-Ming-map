@@ -4,6 +4,7 @@ import type { MapVisualTheme } from '@/types/ming';
 
 export interface ParsedAtlasUrlState {
   year?: number;
+  compareYear?: number;
   eventId?: string;
   campaignId?: string;
   phaseIndex?: number;
@@ -31,6 +32,18 @@ export function parseAtlasUrlParams(search: string): ParsedAtlasUrlState {
     }
   }
 
+  const rawCompare = params.get('compare');
+  if (rawCompare !== null) {
+    const cyr = Number(rawCompare);
+    if (
+      Number.isFinite(cyr) &&
+      cyr >= SITE_CONFIG.timeline.minYear &&
+      cyr <= SITE_CONFIG.timeline.extendedMaxYear
+    ) {
+      out.compareYear = Math.round(cyr);
+    }
+  }
+
   const evtId = params.get('event');
   if (evtId && EVENT_MAP[evtId]) {
     out.eventId = evtId;
@@ -44,7 +57,6 @@ export function parseAtlasUrlParams(search: string): ParsedAtlasUrlState {
     if (rawPhase !== null) {
       const p = Number(rawPhase);
       if (Number.isFinite(p)) {
-        // Accept 1-based (`phase=2` -> idx 1) or 0-based gracefully (`phase=1` -> idx 0)
         const idx = Math.max(0, Math.min(cmp.phases.length - 1, Math.round(p) - 1));
         out.phaseIndex = idx;
       }
@@ -84,6 +96,8 @@ export function parseAtlasUrlParams(search: string): ParsedAtlasUrlState {
 
 export interface ShareableAtlasStateInput {
   currentYear: number;
+  isCompareMode?: boolean;
+  compareYear?: number;
   selectedEventId: string | null;
   activeCampaignId: string | null;
   activePhaseIndex: number;
@@ -106,6 +120,9 @@ export function buildAtlasQueryString(state: ShareableAtlasStateInput): string {
   } else if (state.activeCharacterId) {
     params.set('character', state.activeCharacterId);
     params.set('stop', String(state.activeCharacterStopIndex + 1));
+  } else if (state.isCompareMode && state.compareYear !== undefined) {
+    params.set('year', String(state.currentYear));
+    params.set('compare', String(state.compareYear));
   } else {
     params.set('year', String(state.currentYear));
     if (state.selectedEventId) {

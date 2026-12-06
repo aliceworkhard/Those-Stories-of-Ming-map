@@ -57,10 +57,16 @@
   right: 10px !important;
   transition: right 0.2s ease, bottom 0.2s ease;
 }
+main[data-compare-mode="true"] .maplibregl-ctrl-bottom-right {
+  bottom: 102px !important;
+}
 @media (min-width: 640px) {
   .maplibregl-ctrl-bottom-right {
     bottom: 72px !important;
     right: 12px !important;
+  }
+  main[data-compare-mode="true"] .maplibregl-ctrl-bottom-right {
+    bottom: 92px !important;
   }
   main[data-drawer-open="true"] .maplibregl-ctrl-bottom-right {
     right: 360px !important;

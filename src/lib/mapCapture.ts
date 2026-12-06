@@ -3,17 +3,29 @@ import { drawQrCodeOnCanvas } from '@/lib/qrCode';
 import type { MapVisualTheme } from '@/types/ming';
 
 let activeMapInstance: maplibregl.Map | null = null;
+let activeCompareMapInstance: maplibregl.Map | null = null;
+let activeCompareRatioGetter: (() => number) | null = null;
 
 export function registerMapInstanceForCapture(map: maplibregl.Map | null): void {
   activeMapInstance = map;
 }
 
-/**
- * Captures the live WebGL MapLibre framebuffer inside the `'render'` callback
- * so `preserveDrawingBuffer: false` stays fast during normal 120fps browsing!
- */
-export function captureMapSnapshotDataUrl(timeoutMs = 700): Promise<string | null> {
-  const map = activeMapInstance;
+export function getPrimaryMapInstance(): maplibregl.Map | null {
+  return activeMapInstance;
+}
+
+export function registerCompareMapInstanceForCapture(
+  map: maplibregl.Map | null,
+  getSplitRatio?: () => number
+): void {
+  activeCompareMapInstance = map;
+  activeCompareRatioGetter = map && getSplitRatio ? getSplitRatio : null;
+}
+
+function captureSingleMapDataUrl(
+  map: maplibregl.Map | null,
+  timeoutMs: number
+): Promise<string | null> {
   if (!map) return Promise.resolve(null);
 
   return new Promise((resolve) => {
@@ -43,6 +55,75 @@ export function captureMapSnapshotDataUrl(timeoutMs = 700): Promise<string | nul
       finish(null);
     }
   });
+}
+
+function loadHtmlImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = reject;
+    el.src = src;
+  });
+}
+
+/**
+ * Captures the live WebGL MapLibre framebuffer inside the `'render'` callback
+ * (and automatically composites both Left & Right canvases if Swipe Compare Mode is active!).
+ */
+export async function captureMapSnapshotDataUrl(
+  timeoutMs = 700
+): Promise<string | null> {
+  if (!activeCompareMapInstance) {
+    return captureSingleMapDataUrl(activeMapInstance, timeoutMs);
+  }
+
+  const [leftUrl, rightUrl] = await Promise.all([
+    captureSingleMapDataUrl(activeMapInstance, timeoutMs),
+    captureSingleMapDataUrl(activeCompareMapInstance, timeoutMs),
+  ]);
+
+  if (!leftUrl) return rightUrl;
+  if (!rightUrl) return leftUrl;
+
+  try {
+    const [leftImg, rightImg] = await Promise.all([
+      loadHtmlImage(leftUrl),
+      loadHtmlImage(rightUrl),
+    ]);
+    const w = leftImg.width || 1280;
+    const h = leftImg.height || 720;
+    const ratio = Math.max(
+      0.1,
+      Math.min(0.9, activeCompareRatioGetter ? activeCompareRatioGetter() : 0.5)
+    );
+    const splitX = Math.round(w * ratio);
+
+    const out = document.createElement('canvas');
+    out.width = w;
+    out.height = h;
+    const ctx = out.getContext('2d');
+    if (!ctx) return leftUrl;
+
+    ctx.drawImage(leftImg, 0, 0, w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(splitX, 0, w - splitX, h);
+    ctx.clip();
+    ctx.drawImage(rightImg, 0, 0, w, h);
+    ctx.restore();
+
+    // Classical Bronze-Gold Divider Line on Captured Split Map
+    ctx.strokeStyle = '#D97706';
+    ctx.lineWidth = Math.max(3, Math.round(w / 360));
+    ctx.beginPath();
+    ctx.moveTo(splitX, 0);
+    ctx.lineTo(splitX, h);
+    ctx.stroke();
+
+    return out.toDataURL('image/png');
+  } catch {
+    return leftUrl;
+  }
 }
 
 export interface SharePosterPayload {

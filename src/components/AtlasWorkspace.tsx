@@ -37,10 +37,20 @@ const MingMapCanvas = dynamic(
   }
 );
 
+const CompareSwipeOverlay = dynamic(
+  () => import('@/components/compare/CompareSwipeOverlay'),
+  { ssr: false }
+);
+
 export default function AtlasWorkspace() {
   const isDark = useAtlasStore((s) => s.theme === 'xuanmo');
+  const isCompareMode = useAtlasStore((s) => s.isCompareMode);
   const drawerTakesRight = useAtlasStore((s) =>
-    s.activeCampaignId ? s.isCampaignPanelOpen : s.isDrawerOpen
+    s.isCompareMode
+      ? false
+      : s.activeCampaignId
+      ? s.isCampaignPanelOpen
+      : s.isDrawerOpen
   );
 
   useEffect(() => {
@@ -71,6 +81,8 @@ export default function AtlasWorkspace() {
         if (anyModalOpen) return; // Handled by modal Escape listeners
         if (st.activeCampaignId) {
           st.exitCampaign();
+        } else if (st.isCompareMode) {
+          st.exitCompareMode();
         } else if (st.isStoryTourPlaying || st.storyTourProgress > 0) {
           st.stopStoryTour();
         } else if (st.activeCharacterId) {
@@ -121,8 +133,14 @@ export default function AtlasWorkspace() {
         return;
       }
 
+      if (e.key === 'c' || e.key === 'C') {
+        if (st.isCompareMode) st.exitCompareMode();
+        else st.startCompareMode();
+        return;
+      }
+
       if (e.key === '/') {
-        if (st.activeCampaignId) return;
+        if (st.activeCampaignId || st.isCompareMode) return;
         e.preventDefault();
         if (!st.isDirectoryOpen) {
           st.setDirectoryOpen(true);
@@ -144,7 +162,9 @@ export default function AtlasWorkspace() {
     const scheduleUrlSync = () => {
       const s = useAtlasStore.getState();
       if (!s.hasHydratedCache || typeof window === 'undefined') return;
-      const sig = `${s.currentYear}|${s.selectedEventId ?? ''}|${
+      const sig = `${s.currentYear}|${s.isCompareMode ? 1 : 0}|${
+        s.compareYear
+      }|${s.selectedEventId ?? ''}|${
         s.activeCampaignId ?? ''
       }|${s.activePhaseIndex}|${s.campaignArrowMode}|${
         s.activeCharacterId ?? ''
@@ -158,6 +178,8 @@ export default function AtlasWorkspace() {
         const cur = useAtlasStore.getState();
         const qs = buildAtlasQueryString({
           currentYear: cur.currentYear,
+          isCompareMode: cur.isCompareMode,
+          compareYear: cur.compareYear,
           selectedEventId: cur.selectedEventId,
           activeCampaignId: cur.activeCampaignId,
           activePhaseIndex: cur.activePhaseIndex,
@@ -186,11 +208,13 @@ export default function AtlasWorkspace() {
   return (
     <main
       data-drawer-open={drawerTakesRight ? 'true' : 'false'}
+      data-compare-mode={isCompareMode ? 'true' : 'false'}
       className={`${
         isDark ? 'dark bg-[#0F141D] text-amber-50' : 'bg-[#EFE6D4] text-stone-900'
       } relative w-screen h-dvh overflow-hidden select-none`}
     >
       <MingMapCanvas />
+      {isCompareMode && <CompareSwipeOverlay />}
       <TopAtlasBar />
       <WelcomeGuideBanner />
       <EventDirectoryPanel />
